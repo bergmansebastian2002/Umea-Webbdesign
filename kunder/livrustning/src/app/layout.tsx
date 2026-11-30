@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import "./globals.css";
+import Chattwidget from "@/components/Chattwidget";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MjukScroll from "@/components/MjukScroll";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <Rorelse />
         <MjukScroll />
+        <Chattwidget />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organisationSchema())} />
       </body>
     </html>

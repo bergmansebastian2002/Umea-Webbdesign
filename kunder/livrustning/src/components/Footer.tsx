@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { chattwidgetAktiv } from "@/components/Chattwidget";
 import { Facebook, Instagram, Kuvert, Telefon } from "@/components/Ikoner";
 import Logo from "@/components/Logo";
 import { amnen, foretag, mejl, utbildningar } from "@/lib/site";
@@ -7,7 +8,9 @@ import { amnen, foretag, mejl, utbildningar } from "@/lib/site";
 export default function Footer() {
   return (
     <footer className="bg-monitor text-monitor-text">
-      <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 lg:px-8 lg:pt-20">
+      {/* Med chattknappen nere till höger får sista raden mer luft nedtill (pb-24),
+          annars ligger knappen över den när man scrollat längst ned. */}
+      <div className={`mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-20 ${chattwidgetAktiv ? "pb-24" : "pb-10"}`}>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo botten="mork" className="w-44" />
