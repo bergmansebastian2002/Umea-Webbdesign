@@ -94,9 +94,6 @@ export default function OmOss() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
           <div className="lg:col-span-4" data-in="sida">
             <h2 className="text-[clamp(2.1rem,4.6vw,3.5rem)] leading-[1.02] font-bold">Varför välja oss?</h2>
-            <p className="mt-5 text-xl leading-relaxed text-grafit">
-              Under flera år har vi haft äran att ha Sveriges nöjdaste kursdeltagare enligt Reco.se.
-            </p>
           </div>
           <ul className="grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:col-span-8">
             {varfor.map((v, i) => (

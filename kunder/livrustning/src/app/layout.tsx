@@ -17,8 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Nice To Be Alive",
   },
   description:
-    "Vi utbildar hela personalen i HLR, första hjälpen och brand, hos er och på 2 eller 4 timmar. " +
-    "Sveriges nöjdaste kursdeltagare enligt Reco.se.",
+    "Vi utbildar hela personalen i HLR, första hjälpen och brand, hos er och på 2 eller 4 timmar.",
   robots: indexera ? undefined : { index: false, follow: false },
 };
 

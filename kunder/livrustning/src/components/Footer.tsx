@@ -39,13 +39,16 @@ export default function Footer() {
           <nav aria-label="Utbildningar" className="lg:col-span-3">
             <h2 className="text-sm font-semibold text-monitor-dampad">Utbildningar</h2>
             <ul className="mt-4 space-y-1">
-              {utbildningar.map((u) => (
-                <li key={u.href}>
-                  <Link href={u.href} className="inline-flex min-h-10 items-center hover:text-white hover:underline">
-                    {u.menynamn}
-                  </Link>
-                </li>
-              ))}
+              {/* Instruktörsutbildningar står inte i sidfoten (kundens korrigeringar 2026-11-26). */}
+              {utbildningar
+                .filter((u) => u.slug !== "instruktorskurser")
+                .map((u) => (
+                  <li key={u.href}>
+                    <Link href={u.href} className="inline-flex min-h-10 items-center hover:text-white hover:underline">
+                      {u.menynamn}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </nav>
 
@@ -55,7 +58,6 @@ export default function Footer() {
               {[
                 ["Köp hjärtstartare", "/kop-hjartstartare"],
                 ["Så går det till", "/sa-gar-det-till"],
-                ["Hjärtsäker zon", "/hjartsaker-zon"],
                 ["Om oss", "/om-oss"],
                 ["Kontakt", "/kontakt"],
                 ["Begär offert", "/offert"],

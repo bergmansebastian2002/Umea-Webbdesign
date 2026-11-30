@@ -31,7 +31,7 @@ Kontakta oss öppnar besökarens mejlprogram (mailto) med förifylld ämnesrad o
 3. **Kvalitets- och miljöpolicyn** är hämtade från gamla sajten, men leden om att utrusta kunder med CE-märkta hjärtstartare och att hjärtstartare levereras från generalagenten är borttagna, eftersom Livrustning inte säljer fysiska hjärtstartare. Stäm av att policyerna i övrigt stämmer.
 4. **Köpvillkoren** (som handlade om webbutiken hjartstartarbutiken.com) följde inte med. `/kopia-pa-integritetspolicy` skickas vidare till /kontakt.
 5. **Hjärtsäker zon**: all hårdvara och alla garantier är borttagna. Länken till PDF:en med standarden låg på gamla Wix-sajten och följde inte med.
-6. **Reco-märket** visar "5 år i rad". Kontrollera att det fortfarande stämmer, liksom **100 % nöjdhetsgaranti** (står på gamla sajten).
+6. **Reco** är borttaget från hela sajten på kundens begäran (2026-11-26). Kontrollera att **100 % nöjdhetsgaranti** fortfarande stämmer (står på Om oss och Så går det till).
 7. Telefonlänken på gamla sajten ringde 08-97 22 47 fast texten visade 070-733 32 54. Här ringer den 070-numret.
 
 ## Driftsättning

@@ -23,10 +23,6 @@ export default function Kvalitetspolicy() {
           beaktande av vår kundpolicy.
         </li>
         <li>Arbeta för att ständigt förbättra effektiviteten i ledningssystemet.</li>
-        <li>
-          Bibehålla att ha Sveriges nöjdaste kursdeltagare i HLR och första hjälpen enligt den största oberoende
-          rekommendationssajten Reco.se (i jämförelse med de företag som utbildar mest).
-        </li>
         <li>Visa respekt, engagemang, omtanke och intresse i mötet med kund.</li>
         <li>Sträva efter att överträffa kunds förväntan.</li>
       </ul>
