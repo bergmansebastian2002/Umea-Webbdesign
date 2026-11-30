@@ -22,7 +22,6 @@ export const foretag = {
   baser: ["Stockholm", "Umeå", "Nerja i Spanien"],
   facebook: "https://www.facebook.com/livrustning.se/",
   instagram: "https://www.instagram.com/livrustning/",
-  reco: "https://www.reco.se/livrustning-ab",
 } as const;
 
 /**

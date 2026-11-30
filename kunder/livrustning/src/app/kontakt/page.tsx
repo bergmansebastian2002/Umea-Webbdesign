@@ -23,7 +23,7 @@ const vi = [
   },
   {
     namn: "Peter Jonsson",
-    text: "Huvudinstruktör som i över 25 år har utbildat ca 30 000 personer i HLR och första hjälpen. Peter har under många år haft Sveriges nöjdaste kursdeltagare enligt Reco.se.",
+    text: "Huvudinstruktör som i över 25 år har utbildat ca 30 000 personer i HLR och första hjälpen.",
     bild: bildPeter,
   },
 ];

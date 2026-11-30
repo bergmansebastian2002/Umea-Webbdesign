@@ -206,5 +206,5 @@ Ritas i verklig pixelbredd med P-, QRS- och T-våg, och slagen behåller sin for
 - **Don't** använd magenta för siffror, listikoner eller dekor (The Heartbeat Rule).
 - **Don't** lägg rutnät på innehållsband mitt på sidan.
 - **Don't** använd stockbilder av hjärtan i händer, gröna bockar eller tre likadana tjänstekort.
-- **Don't** visa Reco-märket mer än en gång på sajten.
+- **Don't** visa Reco-märket eller nämn Reco alls (borttaget på kundens begäran 2026-11-26).
 - **Don't** sätt etiketter eller kickers ovanför rubriker.
