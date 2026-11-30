@@ -8,9 +8,10 @@ import { amnen, foretag, mejl, utbildningar } from "@/lib/site";
 export default function Footer() {
   return (
     <footer className="bg-monitor text-monitor-text">
-      {/* Med chattknappen nere till höger får sista raden mer luft nedtill (pb-24),
-          annars ligger knappen över den när man scrollat längst ned. */}
-      <div className={`mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-20 ${chattwidgetAktiv ? "pb-24" : "pb-10"}`}>
+      {/* Med chattknappen nere till höger får sista raden mer luft nedtill (pb-32),
+          annars ligger knappen och raden "Behöver du hjälp?" över den när man
+          scrollat längst ned. */}
+      <div className={`mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-20 ${chattwidgetAktiv ? "pb-32" : "pb-10"}`}>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo botten="mork" className="w-44" />
