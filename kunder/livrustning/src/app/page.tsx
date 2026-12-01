@@ -7,54 +7,54 @@ import Ekg from "@/components/Ekg";
 import { Grupp, Intyg, Pil, Skarm } from "@/components/Ikoner";
 import Kundband from "@/components/Kundband";
 import { metadataFor } from "@/lib/seo";
-import { foretag } from "@/lib/site";
 
 import bildEventStor from "@/bilder/ehlr-event-sal-stor.webp";
-import bildInstruktorStor from "@/bilder/instruktorsutbildning-skarp.webp";
-import bildTraning from "@/bilder/praktisk-traning.webp";
-import reco from "@/bilder/reco-5-ar-i-rad.webp";
+import bildKontor from "@/bilder/ehlr-traning-kontor.webp";
+import bildTraning from "@/bilder/praktisk-traning-stor.webp";
 
 export const metadata = metadataFor({
   titel: "Nice To Be Alive - Utbildning i HLR, första hjälpen och brand",
   beskrivning:
-    "Vi gör alla till varandras livförsäkring. HLR, första hjälpen och brandskydd – på plats, digitalt eller via smidiga hybridlösningar.",
+    "Bli varandras livförsäkring. Utbildning i HLR, första hjälpen och brandskydd på plats i hela Sverige, digitalt eller i hybridform.",
   sokvag: "/",
 });
 
-// Trygga arbetsplatsen: de tre digitala utbildningarna, med kundens egna beskrivningar.
+// Trygga arbetsplatsen: de tre digitala utbildningarna. Rubriker och texter
+// ordagrant enligt kundens korrigeringar 2026-11-26.
 const digitala = [
   {
-    namn: "eHLR",
-    text: "Digital HLR-utbildning med praktisk träning.",
+    namn: "eHLR med praktisk träning",
+    text: "Digital utbildning i Vuxen-HLR med praktisk träning på övningsdocka och med träningshjärtstartare.",
     href: "/utbildningar/ehlr-och-eforstahjalpen#ehlr",
   },
   {
     namn: "eFörstaHjälpen",
-    text: "Digital utbildning i första hjälpen med praktisk träning. Utbildningen innehåller även HLR med hjärtstartare.",
+    text: "Digital utbildning i första hjälpen med praktisk träning. Utbildningen innehåller även Vuxen-HLR med hjärtstartare.",
     href: "/utbildningar/ehlr-och-eforstahjalpen#eforstahjalpen",
   },
   {
     namn: "eHLR-Familj",
-    text: "En digital kurs som medarbetarna får ta med sig hem som en förmån. Hela familjen lär sig vad man gör när ett barn eller en vuxen sätter något i halsen eller drabbas av hjärtstopp, och de tränar hemma med en vanlig kudde.",
+    text: "En digital kurs som era medarbetare får som förmån att använda hemma. Hela familjen lär sig vad man gör när ett barn eller en vuxen sätter något i halsen eller drabbas av hjärtstopp, och övar tillsammans med en vanlig kudde.",
     href: "/utbildningar/ehlr-familj",
   },
 ];
 
+// eHLR-Event: ordagrant enligt kundens korrigeringar 2026-11-26.
 const eventpunkter = [
   {
     ikon: Skarm,
-    rubrik: "Genomgång på storskärm",
-    text: "Våra instruktörer kommer till er, var ni än finns i Sverige, och leder utbildningen på storskärm enligt eHLR-metoden.",
+    rubrik: "Instruktörsledd genomgång",
+    text: "Våra instruktörer kommer till er, var ni än finns i Sverige, och leder utbildningen enligt eHLR-metoden på storskärm.",
   },
   {
     ikon: Grupp,
     rubrik: "Praktisk träning i små grupper",
-    text: "Deltagarna delas in i mindre grupper med en egen instruktör. De tränar på avancerade övningsdockor med LED-feedback, som visar direkt om kompressionerna blir rätt, och på träningshjärtstartare.",
+    text: "Deltagarna delas in i mindre grupper med var sin instruktör. De tränar på avancerade övningsdockor med LED-feedback, som direkt visar om bröstkompressionerna blir rätt, och med träningshjärtstartare.",
   },
   {
     ikon: Intyg,
     rubrik: "Utbildningsintyg",
-    text: "Alla deltagare får ett personligt utbildningsintyg, och företaget får ett intyg som visar att man har utbildat sin personal.",
+    text: "Alla deltagare får ett personligt utbildningsintyg, och ni som företag får ett intyg som visar att personalen är utbildad.",
   },
 ];
 
@@ -69,7 +69,7 @@ const steg = [
   { rubrik: "Ni hör av er", text: "Mejla eller ring och berätta ungefär hur många ni är." },
   { rubrik: "Ni får en offert", text: "Priset utgår från antal deltagare och var ni finns." },
   { rubrik: "Vi kommer till er", text: "Eller ser till att utbildningslicensen skickas." },
-  { rubrik: "Alla övar på riktigt", text: "Med övning i händerna, inte bara teori i huvudet." },
+  { rubrik: "Alla övar på riktigt", text: "Kunskap i händerna – inte bara i huvudet." },
 ];
 
 const fler = [
@@ -84,9 +84,9 @@ const fler = [
     href: "/utbildningar/kurser-pa-plats",
   },
   {
-    rubrik: "Instruktörsutbildningar",
-    text: "Bli instruktör i HLR och första hjälpen.",
-    href: "/utbildningar/instruktorskurser",
+    rubrik: "eHLR",
+    text: "En digital utbildning på endast 25 minuter. Den håller kunskaperna aktuella mellan utbildningarna med praktisk träning, och passar även när många behöver baskunskaper i att rädda liv med HLR och hjärtstartare.",
+    href: "/utbildningar/ehlr-och-eforstahjalpen#ehlr",
   },
   {
     rubrik: "Köp hjärtstartare",
@@ -143,7 +143,8 @@ function Bildkort({
             alt={alt}
             fill
             placeholder="blur"
-            sizes="(min-width: 1280px) 810px, (min-width: 1024px) 66vw, 100vw"
+            // Fotot beskärs (object-cover), så det behöver vara bredare än rutan.
+            sizes="(min-width: 1280px) 960px, (min-width: 1024px) 75vw, (min-width: 640px) 105vw, 140vw"
             className={`object-cover ${lage}`}
           />
           <div
@@ -154,7 +155,7 @@ function Bildkort({
           <div aria-hidden className="absolute inset-x-0 -bottom-0.5 hidden h-28 bg-linear-to-t from-monitor to-transparent lg:block" />
         </div>
         <div className="relative px-6 sm:px-10 lg:max-w-[min(40rem,50%)] lg:px-14 lg:py-14">
-          <div className="-mt-2 flex items-end gap-4 lg:mt-0" data-in="" style={{ ["--i" as string]: 3 }}>
+          <div className="-mt-2 flex items-end gap-4 lg:mt-0">
             <p className="siffror text-[5.5rem] leading-[0.8] font-bold tracking-[-0.04em] text-white" aria-hidden="true">
               {siffra}
               <span className="ml-1.5 text-[2.5rem] tracking-normal">{enhet}</span>
@@ -163,12 +164,10 @@ function Bildkort({
           </div>
           <h3
             className="mt-6 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.08] font-bold text-white"
-            data-in="rubrik"
-            style={{ ["--i" as string]: 4 }}
           >
             {rubrik}
           </h3>
-          <p className="mt-4 text-lg leading-relaxed text-monitor-dampad" data-in="" style={{ ["--i" as string]: 5 }}>
+          <p className="mt-4 text-lg leading-relaxed text-monitor-dampad">
             {text}
           </p>
         </div>
@@ -198,13 +197,13 @@ export default function Startsida() {
         <div className="mx-auto max-w-7xl px-5 pt-14 pb-14 lg:px-8 lg:pt-24 lg:pb-20">
           <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
             <h1 className="intro text-[clamp(2.5rem,5.7vw,5.25rem)] leading-[0.97] font-bold tracking-[-0.035em] text-white lg:col-span-8">
-              Vi gör alla till varandras livförsäkring
+              Bli varandras livförsäkring
             </h1>
             <p
               className="intro max-w-md text-xl leading-relaxed text-monitor-dampad lg:col-span-4 lg:pb-2 lg:text-[1.375rem] lg:leading-relaxed"
               style={{ ["--i" as string]: 1 }}
             >
-              HLR, första hjälpen och brandskydd – på plats, digitalt eller via smidiga hybridlösningar.
+              Utbildning i HLR, första hjälpen och brandskydd på plats i hela Sverige, digitalt eller i hybridform.
             </p>
           </div>
           <Ekg direkt live puls slag={[0.3, 0.8]} hojd={56} className="ekg-monitor mt-10 lg:hidden" />
@@ -222,24 +221,27 @@ export default function Startsida() {
         <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
           <div className="max-w-3xl">
             <h2 className="text-[clamp(2.1rem,4.6vw,3.75rem)] leading-[1.02] font-bold" data-in="rubrik">
-              Två vägar till en tryggare arbetsplats
+              Utbilda så många ni vill – när det passar er
             </h2>
-            <p className="mt-5 text-xl text-grafit" data-in="" style={{ ["--i" as string]: 2 }}>
-              Utbilda digitalt när det passar er, eller samla alla på plats i två timmar.
+            <p className="mt-5 text-xl text-grafit" data-in="sida" style={{ ["--i" as string]: 1 }}>
+              I sex månader får era medarbetare tillgång till eHLR och eFörstaHjälpen: digitala utbildningar där HLR
+              tränas praktiskt på övningsdocka med LED-feedback och träningshjärtstartare. Utrustningen skickas till er
+              arbetsplats och ingår i licensen.
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:gap-8">
             {/* Trygga arbetsplatsen: eHLR, eFörstaHjälpen och eHLR-Familj. */}
             <Bildkort
-              bild={bildInstruktorStor}
-              alt="Instruktör visar hjärtkompressioner på en övningsdocka medan kollegor tittar på"
-              lage="object-[50%_35%] lg:object-[38%_40%]"
+              // HLR-träning på kontoret i grupp (kundens korrigeringar 2026-11-26).
+              bild={bildKontor}
+              alt="Tre kollegor övar HLR med träningshjärtstartare på en övningsdocka på kontoret medan instruktören tittar på"
+              lage="object-[50%_45%] lg:object-[50%_50%]"
               siffra="6"
               enhet="mån"
               namn="eHLR och eFörstaHjälpen"
               rubrik="Trygga arbetsplatsen"
-              text="Utbilda så många ni vill, så ofta ni vill och när det passar er, under sex månader. Med eHLR och eFörstaHjälpen får era medarbetare digitala utbildningar med praktisk träning på unik utrustning. Utrustningen skickas till er arbetsplats och ingår i licensen."
+              text="Utbilda så många ni vill, så ofta ni vill och när det passar er, under sex månader. Med eHLR och eFörstaHjälpen får era medarbetare digitala utbildningar med praktisk träning på övningsdocka med LED-feedback och träningshjärtstartare. Utrustningen skickas till er arbetsplats och ingår i licensen."
               galler="Trygga arbetsplatsen – eHLR och eFörstaHjälpen"
             >
               <ul className="grid grid-cols-1 gap-x-10 lg:grid-cols-3">
@@ -266,7 +268,7 @@ export default function Startsida() {
               enhet="h"
               namn="eHLR-Event"
               rubrik="Två timmar som räddar liv – när ni ändå är samlade"
-              text="Gör er planeringsdag eller kick-off ännu mer värdefull. Vi kommer till er och levererar en effektiv HLR-utbildning med eHLR-metoden inkl. praktisk träning för alla på endast 2 timmar. Passar perfekt in i ert schema."
+              text="Gör er planeringsdag eller kick-off ännu mer värdefull. Vi kommer till er och levererar en effektiv HLR-utbildning med eHLR-metoden, inklusive praktisk träning, på endast 2 timmar. Obegränsat antal deltagare. Passar perfekt in i ert schema."
               galler="eHLR-Event (2 timmar)"
               ordning={1}
             >
@@ -343,45 +345,6 @@ export default function Startsida() {
         </div>
       </section>
 
-      {/* Reco-märket: på ett enda ställe, stort nog att faktiskt läsas. */}
-      <section className="border-t border-black/10 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 md:grid-cols-12 lg:px-8 lg:py-28">
-          <div className="md:col-span-5" data-in="vanster">
-            <a
-              href={foretag.reco}
-              target="_blank"
-              rel="noopener"
-              className="mx-auto block w-full max-w-[22rem] md:max-w-[26rem]"
-            >
-              <Image
-                src={reco}
-                alt="Reco.se: Rekommenderat 5 år i rad"
-                sizes="(min-width: 768px) 416px, 352px"
-                className="h-auto w-full drop-shadow-[0_18px_28px_rgb(90_20_60/0.25)]"
-              />
-            </a>
-          </div>
-          <div className="md:col-span-7" data-in="hoger">
-            <h2 className="text-[clamp(2.1rem,4.6vw,3.75rem)] leading-[1.02] font-bold">
-              Rekommenderade av kursdeltagarna. Fem år i rad.
-            </h2>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-grafit">
-              Våra kursdeltagare betygsätter oss på Reco.se, Sveriges största oberoende omdömessajt. Där har vi varit
-              rekommenderade fem år i rad.
-            </p>
-            <p className="mt-4 max-w-xl text-xl leading-relaxed text-grafit">
-              Och skulle ni inte bli nöjda gäller vår <strong className="font-semibold text-black">100 % nöjdhetsgaranti</strong>.
-            </p>
-            <p className="mt-8">
-              <a href={foretag.reco} target="_blank" rel="noopener" className="textlank inline-flex items-center gap-2 text-lg no-underline">
-                <span className="underline decoration-magenta/35 underline-offset-[0.2em]">Läs omdömena på Reco.se</span>
-                <Pil className="pil size-5" />
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Kunder enligt kundens underlag. Sätts i text tills loggorna finns som filer. */}
       <section className="border-t border-black/10 bg-white">
         <div className="py-16 lg:py-24">
@@ -438,7 +401,7 @@ export default function Startsida() {
             alt="En deltagare gör hjärt-lungräddning på en övningsdocka medan en annan förbereder träningshjärtstartaren och instruktören tittar på"
             fill
             placeholder="blur"
-            sizes="(min-width: 1024px) 57vw, 100vw"
+            sizes="(min-width: 1024px) 68vw, 115vw"
             className="object-cover object-[50%_45%]"
           />
           <div
@@ -451,7 +414,7 @@ export default function Startsida() {
             <h2 className="text-[clamp(2.1rem,4.6vw,3.75rem)] leading-[1.02] font-bold text-white" data-in="rubrik">
               Praktisk träning ger trygghet
             </h2>
-            <p className="mt-6 text-xl leading-relaxed text-monitor-dampad" data-in="" style={{ ["--i" as string]: 2 }}>
+            <p className="mt-6 text-xl leading-relaxed text-monitor-dampad" data-in="sida" style={{ ["--i" as string]: 1 }}>
               Praktisk träning är kärnan i våra utbildningar. Du tränar med en egen övningsdocka och en
               träningshjärtstartare tills handgreppen sitter i muskelminnet. Då kan du agera snabbt och tryggt när det
               verkligen gäller.

@@ -180,10 +180,10 @@ export function KorthetBand({
   return (
     <section className="border-b border-black/10 bg-white">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-5 py-14 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-20">
-        <h2 className="text-3xl leading-tight font-bold lg:col-span-4 lg:text-[2.25rem]" data-in="">
+        <h2 className="text-3xl leading-tight font-bold lg:col-span-4 lg:text-[2.25rem]" data-in="sida">
           {rubrik}
         </h2>
-        <div className="lg:col-span-8" data-in="" style={{ ["--i" as string]: 1 }}>
+        <div className="lg:col-span-8" data-in="sida" style={{ ["--i" as string]: 1 }}>
           <Korthet {...korthet} className="text-lg" />
         </div>
       </div>
@@ -197,6 +197,7 @@ export function Avslut({
   text = "Mejla eller ring och berätta vilken utbildning ni är intresserad av, var ni finns och ungefär hur många ni är.",
   live = true,
   mork = true,
+  ekg = true,
   galler,
 }: {
   rubrik?: string;
@@ -205,6 +206,8 @@ export function Avslut({
   live?: boolean;
   /** Mörk monitorbotten med lysande puls (standard). `mork={false}` ger rosa EKG-papper. */
   mork?: boolean;
+  /** EKG-kurvan mellan texten och kontaktraden. */
+  ekg?: boolean;
   /** Visar en Begär offert-knapp som leder till formuläret. */
   galler?: string;
 }) {
@@ -224,13 +227,15 @@ export function Avslut({
           </h2>
           <p
             className={`mt-5 max-w-xl text-xl ${mork ? "text-monitor-dampad" : "text-grafit"}`}
-            data-in=""
-            style={{ ["--i" as string]: 2 }}
+            data-in="sida"
+            style={{ ["--i" as string]: 1 }}
           >
             {text}
           </p>
         </div>
-        <Ekg puls live={live} slag={[0.3, 0.75]} hojd={72} className={`mt-10 max-w-4xl ${mork ? "ekg-monitor" : ""}`} />
+        {ekg && (
+          <Ekg puls live={live} slag={[0.3, 0.75]} hojd={72} className={`mt-10 max-w-4xl ${mork ? "ekg-monitor" : ""}`} />
+        )}
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:gap-10" data-in="">
           {galler && <OffertKnapp galler={galler} className="self-start" />}
           <p className={`text-xl ${mork ? "text-monitor-dampad" : "text-grafit"}`}>

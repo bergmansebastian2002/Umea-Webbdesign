@@ -49,7 +49,7 @@ export default async function Paketsida({ params }: { params: Promise<{ paket: s
       <section className="bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
           <div className="lg:col-span-7">
-            <h2 className="text-[clamp(2.1rem,4.6vw,3.5rem)] leading-[1.02] font-bold" data-in="">
+            <h2 className="text-[clamp(2.1rem,4.6vw,3.5rem)] leading-[1.02] font-bold" data-in="sida">
               Det här ingår
             </h2>
             <ul className="mt-8 border-b border-black/10">
@@ -72,45 +72,24 @@ export default async function Paketsida({ params }: { params: Promise<{ paket: s
 
           <div className="lg:col-span-5">
             <div className="grid gap-4 lg:sticky lg:top-28">
-              {p.bilder.length > 0 ? (
-                p.bilder.map((b, i) => (
-                  <div
-                    key={b.alt}
-                    className={`foto relative ${i === 0 ? "aspect-square" : "aspect-[3/2]"}`}
-                    data-in="bild"
-                    style={{ ["--i" as string]: i * 2 }}
-                  >
-                    <Image
-                      src={b.src}
-                      alt={b.alt}
-                      fill
-                      placeholder="blur"
-                      sizes="(min-width: 1024px) 480px, 100vw"
-                      className={`object-cover ${i > 0 ? "object-[50%_42%]" : ""}`}
-                    />
-                  </div>
-                ))
-              ) : (
-                // Kunden har inte skickat någon bild på utomhuspaketet: skåpets uppgifter på monitorn.
-                <div className="monitor-rutor rounded-2xl p-7 text-monitor-text lg:p-9" data-in="">
-                  <p className="text-monitor-dampad">Utomhusskåp</p>
-                  <p className="mt-1 text-[1.75rem] leading-tight font-bold">Rotaid Solid Plus Heat</p>
-                  <dl className="mt-8">
-                    <div className="flex items-baseline justify-between gap-6 border-t border-white/12 py-4">
-                      <dt className="text-monitor-dampad">Elanslutning</dt>
-                      <dd className="siffror text-2xl font-bold">230 V</dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-6 border-t border-white/12 py-4">
-                      <dt className="text-monitor-dampad">IP-klass, hjärtstartare</dt>
-                      <dd className="siffror text-2xl font-bold">IP55 / IP66</dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-6 border-t border-white/12 py-4">
-                      <dt className="text-monitor-dampad">Hjälpröst</dt>
-                      <dd className="siffror text-2xl font-bold">4 språk</dd>
-                    </div>
-                  </dl>
+              {p.bilder.map((b, i) => (
+                <div
+                  key={b.alt}
+                  className={`foto relative ${i === 0 ? "aspect-square" : "aspect-[3/2]"}`}
+                  data-in="bild"
+                  style={{ ["--i" as string]: i * 2 }}
+                >
+                  <Image
+                    src={b.src}
+                    alt={b.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 480px, 100vw"
+                    className={`object-cover ${i > 0 ? "object-[50%_42%]" : ""}`}
+                    style={b.fokus ? { objectPosition: b.fokus } : undefined}
+                  />
                 </div>
-              )}
+              ))}
             </div>
           </div>
         </div>
@@ -119,10 +98,10 @@ export default async function Paketsida({ params }: { params: Promise<{ paket: s
       {/* Utbildningen som följer med paketet. */}
       <section className="bg-monitor text-monitor-text">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
-          <div className="lg:col-span-5" data-in="">
+          <div className="lg:col-span-5" data-in="sida">
             <h2 className="text-[clamp(2.1rem,4.6vw,3.5rem)] leading-[1.02] font-bold">Utbildning ingår: {p.utbildning.namn}</h2>
           </div>
-          <div className="lg:col-span-7" data-in="" style={{ ["--i" as string]: 1 }}>
+          <div className="lg:col-span-7" data-in="sida" style={{ ["--i" as string]: 1 }}>
             <p className="siffror text-2xl font-bold text-magenta-ljus">{p.utbildning.licens}</p>
             <p className="mt-4 text-xl leading-relaxed text-monitor-dampad">{p.utbildning.text}</p>
           </div>
@@ -131,7 +110,7 @@ export default async function Paketsida({ params }: { params: Promise<{ paket: s
 
       <section className="border-b border-black/10 bg-papper">
         <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-          <h2 className="text-3xl leading-tight font-bold lg:text-[2.25rem]" data-in="">
+          <h2 className="text-3xl leading-tight font-bold lg:text-[2.25rem]" data-in="sida">
             Fler hjärtstartarpaket
           </h2>
           <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6">

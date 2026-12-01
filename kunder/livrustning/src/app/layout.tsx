@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import "./globals.css";
+import Chattwidget from "@/components/Chattwidget";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MjukScroll from "@/components/MjukScroll";
@@ -17,8 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Nice To Be Alive",
   },
   description:
-    "Vi utbildar hela personalen i HLR, första hjälpen och brand, hos er och på 2 eller 4 timmar. " +
-    "Sveriges nöjdaste kursdeltagare enligt Reco.se.",
+    "Vi utbildar hela personalen i HLR, första hjälpen och brand, hos er och på 2 eller 4 timmar.",
   robots: indexera ? undefined : { index: false, follow: false },
 };
 
@@ -39,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <Rorelse />
         <MjukScroll />
+        <Chattwidget />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organisationSchema())} />
       </body>
     </html>

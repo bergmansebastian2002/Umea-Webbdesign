@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-export const alt = "Nice To Be Alive - Vi gör alla till varandras livförsäkring";
+export const alt = "Nice To Be Alive - Bli varandras livförsäkring";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
