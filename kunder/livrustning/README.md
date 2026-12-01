@@ -24,6 +24,32 @@ Från repo-roten finns även startkonfigurationen `livrustning` i `.claude/launc
 
 Kontakta oss öppnar besökarens mejlprogram (mailto) med förifylld ämnesrad och en kort mall, precis som gamla sajten. Det finns inga formulär och inga kakor.
 
+## Chattwidgeten (Snajp Support)
+
+Den lilla chattknappen nere till höger kommer från Snajp och läggs in på ett
+enda ställe: `src/components/Chattwidget.tsx`, som rotlayouten
+(`src/app/layout.tsx`) renderar på alla sidor. Den laddar Snajps `widget.js`
+när sidan är färdigladdad; själva chatten hämtas först när besökaren pekar på
+eller öppnar knappen. Knapp och panel ligger i en egen Shadow DOM, så sajtens
+CSS och widgetens rör inte varandra.
+
+Två miljövariabler i Vercel-projektet styr den:
+
+| Variabel | Värde |
+|---|---|
+| `NEXT_PUBLIC_SNAJP_WIDGET_NYCKEL` | Livrustnings publika widgetnyckel (`pk_livrustning_…`, står i Snajps `lib/tenants/livrustning.ts`). Ingen hemlighet. **Utan variabeln visas ingen widget**, så den är också strömbrytaren. |
+| `NEXT_PUBLIC_SNAJP_WIDGET_URL` | Varifrån widgeten hämtas. Utelämnad: `https://www.snajp.se`. En förhandsversion pekar på Snajps utvecklingsmiljö. |
+
+Båda bakas in vid bygget, så en ändring kräver en ny deploy. Snajp släpper bara
+in widgeten på domäner som står i deras lista (`livrustning.se`,
+`www.livrustning.se`, `livrustning.vercel.app`); en annan adress, till exempel en
+förhandsdeploy, måste läggas till hos Snajp först.
+
+Sidfoten får mer luft nedtill när widgeten är på (`Footer.tsx`), så att knappen
+inte ligger över sista raden. Färgen på knappen och kontaktuppgifterna som visas
+om chatten inte går att öppna skickas med från `Chattwidget.tsx` och `site.ts`.
+Utseende, texter och beteende i övrigt ägs av Snajp (deras `docs/WIDGET.md`).
+
 ## Att stämma av med Livrustning före publicering
 
 1. **Kundnamnen** på startsidan (Handelsbanken, Svenska Filminstitutet, Spritmuseum, Armémuseum, Kraftringen, Tyska skolan) är hämtade ur deras egna Facebookinlägg. Det är ett förslag och kräver godkännande.
