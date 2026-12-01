@@ -68,4 +68,4 @@ Vercel-projektet `livrustning` (team snajp-support) deployas med CLI från den h
 vercel deploy --prod --yes --scope snajp-support
 ```
 
-Förhandsversionen är **inte sökbar**: `robots.txt` stänger ute sökmotorer och alla sidor har `noindex`. Vid lansering, när kunden godkänt innehållet och domänen livrustning.se pekats om från Wix, sätt miljövariabeln `INDEXERA=ja` i Vercel-projektet och deploya igen.
+Förhandsversionen är **inte sökbar**: `robots.txt` stänger ute sökmotorer och alla sidor har `noindex`. Ett undantag: Snajps läsare (`snajp-pilot-kb`), som läser in sajten till kunskapsbasen bakom chatten, släpps in i `src/app/robots.ts`. Vid lansering, när kunden godkänt innehållet och domänen livrustning.se pekats om från Wix, sätt miljövariabeln `INDEXERA=ja` i Vercel-projektet och deploya igen.
