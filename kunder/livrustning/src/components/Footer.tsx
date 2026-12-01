@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { chattwidgetAktiv } from "@/components/Chattwidget";
 import { Facebook, Instagram, Kuvert, Telefon } from "@/components/Ikoner";
 import Logo from "@/components/Logo";
 import { amnen, foretag, mejl, utbildningar } from "@/lib/site";
@@ -7,7 +8,10 @@ import { amnen, foretag, mejl, utbildningar } from "@/lib/site";
 export default function Footer() {
   return (
     <footer className="bg-monitor text-monitor-text">
-      <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 lg:px-8 lg:pt-20">
+      {/* Med chattknappen nere till höger får sista raden mer luft nedtill (pb-32),
+          annars ligger knappen och raden "Behöver du hjälp?" över den när man
+          scrollat längst ned. */}
+      <div className={`mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-20 ${chattwidgetAktiv ? "pb-32" : "pb-10"}`}>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo botten="mork" className="w-44" />
@@ -39,13 +43,16 @@ export default function Footer() {
           <nav aria-label="Utbildningar" className="lg:col-span-3">
             <h2 className="text-sm font-semibold text-monitor-dampad">Utbildningar</h2>
             <ul className="mt-4 space-y-1">
-              {utbildningar.map((u) => (
-                <li key={u.href}>
-                  <Link href={u.href} className="inline-flex min-h-10 items-center hover:text-white hover:underline">
-                    {u.menynamn}
-                  </Link>
-                </li>
-              ))}
+              {/* Instruktörsutbildningar står inte i sidfoten (kundens korrigeringar 2026-11-26). */}
+              {utbildningar
+                .filter((u) => u.slug !== "instruktorskurser")
+                .map((u) => (
+                  <li key={u.href}>
+                    <Link href={u.href} className="inline-flex min-h-10 items-center hover:text-white hover:underline">
+                      {u.menynamn}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </nav>
 
@@ -55,7 +62,6 @@ export default function Footer() {
               {[
                 ["Köp hjärtstartare", "/kop-hjartstartare"],
                 ["Så går det till", "/sa-gar-det-till"],
-                ["Hjärtsäker zon", "/hjartsaker-zon"],
                 ["Om oss", "/om-oss"],
                 ["Kontakt", "/kontakt"],
                 ["Begär offert", "/offert"],

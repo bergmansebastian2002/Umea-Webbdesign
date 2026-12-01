@@ -33,16 +33,36 @@ export default function Rorelse() {
         }
       },
       // threshold 0: höga block når aldrig en andel över noll annars.
-      { threshold: 0, rootMargin: "0px 0px -9% 0px" },
+      // Fönstret räknas som oändligt högt uppåt: det man hoppat förbi (End-tangenten,
+      // rullningslisten, ett ankare) visas då också, i stället för att förbli dolt.
+      { threshold: 0, rootMargin: "100000px 0px -9% 0px" },
     );
 
     const registrera = (el: Element) => {
       if (el.classList.contains("inne")) return;
       // Det som redan syns eller ligger ovanför fönstret visas direkt, utan rörelse.
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) visa(el);
-      else io.observe(el);
+      // Undantag: data-in-alltid är gömt redan från första målningen (se globals.css)
+      // och glider in strax efter laddning även om det syns direkt.
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.94) {
+        if (el.hasAttribute("data-in-alltid") && top > 0) {
+          requestAnimationFrame(() => requestAnimationFrame(() => visa(el)));
+        } else visa(el);
+      } else io.observe(el);
     };
-    const sok = (nod: ParentNode) => nod.querySelectorAll("[data-in]").forEach(registrera);
+    // Rullbandet med kundloggor vilar när det inte syns, så att webbläsaren
+    // slipper hålla det i rörelse medan man läser resten av sidan.
+    const vila = new IntersectionObserver(
+      (poster) => {
+        for (const p of poster) p.target.toggleAttribute("data-vilar", !p.isIntersecting);
+      },
+      { rootMargin: "120px 0px" },
+    );
+
+    const sok = (nod: ParentNode) => {
+      nod.querySelectorAll("[data-in]").forEach(registrera);
+      nod.querySelectorAll(".rullband").forEach((el) => vila.observe(el));
+    };
 
     sok(document);
     rot.classList.add("rorelse");
@@ -61,6 +81,7 @@ export default function Rorelse() {
 
     return () => {
       io.disconnect();
+      vila.disconnect();
       mo.disconnect();
       rot.classList.remove("rorelse");
     };

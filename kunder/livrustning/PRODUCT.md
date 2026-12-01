@@ -46,7 +46,7 @@ Kontakt (kundens underlag 2026-11-19): Nice To Be Alive AB, Katarina Bangata 26,
 ## Brand Commitments
 
 - Namn: Livrustning. Slogan: "Kunskap för säkerhets skull". Logotyp: magenta/röd springande figur + ordmärke med EKG-linje.
-- Reco-märket ska finnas på EXAKT ett ställe, stort nog att faktiskt läsas (användarens krav).
+- Reco nämns inte på sajten: kunden bad 2026-11-26 att allt om Reco tas bort (märket, omdömeslänken och meningarna om Sveriges nöjdaste kursdeltagare). Raderna om Reco i det här dokumentet är historik.
 - Ton: enkelt, konkret, tydligt. Mindre text, mer mening, catchiga rubriker.
 
 ## Evidence on Hand
