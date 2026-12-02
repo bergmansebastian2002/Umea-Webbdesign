@@ -127,7 +127,7 @@ export default function SaGarDetTill() {
         </div>
       </section>
 
-      <Avslut ekg={false} />
+      <Avslut />
     </>
   );
 }
