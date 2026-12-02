@@ -575,6 +575,174 @@
     background: var(--color-papper-djup);
     box-shadow: 0 1px 2px rgb(23 21 26 / 0.06), 0 12px 32px -18px rgb(23 21 26 / 0.35);
   }
+
+  /*
+   * Bildspel (components/Bildspel.tsx): fyra bilder, 6 s var, 1,6 s mjuk
+   * övertoning. Hela varvet är 24 s; en övertoning är 1,6/24 = 6,667 %.
+   *
+   * Bild 1 ligger alltid täckande längst ned. Bild 2 och 3 tonas in ovanpå
+   * den förra och släcks först när nästa bild helt täcker dem. Bild 4 ligger
+   * överst och tonas UT vid varvets början, så att bild 1 kommer fram under
+   * den. Ingen bild är någonsin halvgenomskinlig mot en annan halvgenomskinlig,
+   * så ljuset dippar aldrig mitt i en övergång.
+   *
+   * Varje bild zoomar långsamt in 5 % (Ken Burns) under den tid den syns, och
+   * återställs medan den är dold. Opacitet och zoom ligger på olika element,
+   * så att zoomen går i jämn fart även under övertoningarna.
+   *
+   * Startar 1,6 s in i varvet (negativ fördröjning): då syns bild 1 direkt.
+   */
+  .bildspel {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+  }
+  .bildspel-bild,
+  .bildspel-zoom {
+    position: absolute;
+    inset: 0;
+    animation-duration: 24s;
+    animation-iteration-count: infinite;
+    animation-delay: -1.6s;
+    animation-fill-mode: both;
+  }
+  .bildspel-bild {
+    will-change: opacity;
+  }
+  .bildspel-zoom {
+    will-change: transform;
+    animation-timing-function: linear;
+  }
+  .bildspel-bild:nth-child(2) {
+    animation-name: bildspel-ton-2;
+  }
+  .bildspel-bild:nth-child(3) {
+    animation-name: bildspel-ton-3;
+  }
+  .bildspel-bild:nth-child(4) {
+    animation-name: bildspel-ton-4;
+  }
+  .bildspel-bild:nth-child(1) .bildspel-zoom {
+    animation-name: bildspel-zoom-1;
+  }
+  .bildspel-bild:nth-child(2) .bildspel-zoom {
+    animation-name: bildspel-zoom-2;
+  }
+  .bildspel-bild:nth-child(3) .bildspel-zoom {
+    animation-name: bildspel-zoom-3;
+  }
+  .bildspel-bild:nth-child(4) .bildspel-zoom {
+    animation-name: bildspel-zoom-4;
+  }
+
+  /* Övertoningarna: mjuk start och mjukt slut, annars rak hållning. */
+  @keyframes bildspel-ton-2 {
+    0%,
+    25% {
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    31.667%,
+    56.667% {
+      opacity: 1;
+      animation-timing-function: steps(1, end);
+    }
+    56.7%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes bildspel-ton-3 {
+    0%,
+    50% {
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    56.667%,
+    81.667% {
+      opacity: 1;
+      animation-timing-function: steps(1, end);
+    }
+    81.7%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes bildspel-ton-4 {
+    0% {
+      opacity: 1;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    6.667%,
+    75% {
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    81.667%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Zoomen: 1 -> 1,05 linjärt under bildens synliga fönster, nollställs dold. */
+  @keyframes bildspel-zoom-1 {
+    0% {
+      transform: scale(1);
+    }
+    31.667% {
+      transform: scale(1.05);
+      animation-timing-function: steps(1, end);
+    }
+    31.7%,
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bildspel-zoom-2 {
+    0%,
+    25% {
+      transform: scale(1);
+    }
+    56.667% {
+      transform: scale(1.05);
+      animation-timing-function: steps(1, end);
+    }
+    56.7%,
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bildspel-zoom-3 {
+    0%,
+    50% {
+      transform: scale(1);
+    }
+    81.667% {
+      transform: scale(1.05);
+      animation-timing-function: steps(1, end);
+    }
+    81.7%,
+    100% {
+      transform: scale(1);
+    }
+  }
+  /* Bild 4 syns från 75 % till 6,667 % i nästa varv: zoomen löper över skarven. */
+  @keyframes bildspel-zoom-4 {
+    0% {
+      transform: scale(1.03947);
+    }
+    6.667% {
+      transform: scale(1.05);
+      animation-timing-function: steps(1, end);
+    }
+    6.7%,
+    75% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.03947);
+    }
+  }
 }
 
 /*
@@ -741,5 +909,13 @@
   .rullband-spar {
     animation-duration: 46s !important;
     animation-iteration-count: infinite !important;
+  }
+  /* Bildspelet tonar kvar i samma lugna takt, men utan zoom. */
+  .bildspel-bild {
+    animation-duration: 24s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .bildspel-zoom {
+    animation: none !important;
   }
 }

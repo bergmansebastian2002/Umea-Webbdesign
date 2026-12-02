@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
+import Bildspel from "@/components/Bildspel";
 import { Avslut, Korthet, Sidrubrik } from "@/components/Block";
 import { Pil } from "@/components/Ikoner";
 import { metadataFor } from "@/lib/seo";
@@ -10,7 +11,6 @@ import bildEvent from "@/bilder/ehlr-event-sal.webp";
 import bildFamilj from "@/bilder/hjartstartare-hemma.webp";
 import bildDigitalt from "@/bilder/ehlr-traning-kontor.webp";
 import bildInstruktor from "@/bilder/instruktorsutbildning.webp";
-import bildSakerhetsdag from "@/bilder/sakerhetsdag-kollage.webp";
 import bildKurs from "@/bilder/traning-pa-plats-2-skarp.webp";
 
 export const metadata = metadataFor({
@@ -20,11 +20,10 @@ export const metadata = metadataFor({
   sokvag: "/utbildningar",
 });
 
+const STORLEK = "(min-width: 1280px) 600px, (min-width: 768px) 50vw, 125vw";
+
+// Säkerhetsdag visar ett bildspel (components/Bildspel.tsx) i stället för en bild.
 const bilder: Record<string, { bild: StaticImageData; alt: string; lage?: string }> = {
-  sakerhetsdag: {
-    bild: bildSakerhetsdag,
-    alt: "Säkerhetsdag: släckövning, brandföreläsning och HLR-träning i stationer på en arbetsplats",
-  },
   "kurser-pa-plats": {
     bild: bildKurs,
     alt: "Instruktör leder en mindre grupp som tränar HLR på övningsdockor",
@@ -72,14 +71,18 @@ export default function Utbildningar() {
                 data-in="sida"
               >
                 <div className="foto relative aspect-[3/2] md:sticky md:top-28 md:col-span-5">
-                  <Image
-                    src={b.bild}
-                    alt={b.alt}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 125vw"
-                    className={`object-cover ${b.lage ?? ""}`}
-                  />
+                  {u.slug === "sakerhetsdag" ? (
+                    <Bildspel sizes={STORLEK} />
+                  ) : (
+                    <Image
+                      src={b.bild}
+                      alt={b.alt}
+                      fill
+                      placeholder="blur"
+                      sizes={STORLEK}
+                      className={`object-cover ${b.lage ?? ""}`}
+                    />
+                  )}
                 </div>
                 <div className="md:col-span-7">
                   <h2 className="text-3xl leading-tight font-bold lg:text-[2.5rem] lg:leading-[1.08]">
