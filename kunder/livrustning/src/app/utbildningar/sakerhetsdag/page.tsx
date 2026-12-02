@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import Bildspel from "@/components/Bildspel";
 import { Avslut, KorthetBand, OffertKnapp, Sidrubrik } from "@/components/Block";
 import { Grupp, Kalender, Klocka, Plats } from "@/components/Ikoner";
 import Snabbfakta from "@/components/Snabbfakta";
@@ -7,7 +8,6 @@ import { jsonLd, kursSchema, metadataFor } from "@/lib/seo";
 import { utbildning } from "@/lib/site";
 
 import bildKontor from "@/bilder/kurs-kontor.webp";
-import bildSakerhetsdag from "@/bilder/sakerhetsdag-kollage.webp";
 
 const u = utbildning("sakerhetsdag");
 
@@ -92,14 +92,7 @@ export default function Sakerhetsdag() {
               </p>
             </div>
             <div className="foto relative mt-10 aspect-[16/9] lg:sticky lg:top-28" data-in="bild">
-              <Image
-                src={bildSakerhetsdag}
-                alt="Säkerhetsdag i fyra bilder: släckövning, brandföreläsning och HLR-träning på övningsdockor i stationer"
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-              />
+              <Bildspel sizes="(min-width: 1024px) 480px, 100vw" />
             </div>
           </div>
           <ol className="lg:col-span-7">
