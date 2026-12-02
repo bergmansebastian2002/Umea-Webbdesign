@@ -35,6 +35,12 @@ const FOTON = {
 // färger ska vara korrekta. Bara skalning och webp.
 const RENA = {
   "sakerhetsdag-kollage.jpg": "sakerhetsdag-kollage",
+  // Kollaget delat i fyra bilder för bildspelet (2026-12-02), skärmarnas text
+  // omgjord, uppskalade 2x med fint korn: se scripts/sakerhetsdag-bildspel.py.
+  "sakerhetsdag-brandovning.jpg": "sakerhetsdag-brandovning",
+  "sakerhetsdag-forelasning.jpg": "sakerhetsdag-forelasning",
+  "sakerhetsdag-hlr-stationer.jpg": "sakerhetsdag-hlr-stationer",
+  "sakerhetsdag-forsta-hjalpen.jpg": "sakerhetsdag-forsta-hjalpen",
   "ehlr-event-sal.jpg": "ehlr-event-sal",
   "instruktorsutbildning.jpg": "instruktorsutbildning",
   "hjartstartare-i-hand.jpg": "hjartstartare-i-hand",
