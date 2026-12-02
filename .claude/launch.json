@@ -4,26 +4,87 @@
     {
       "name": "restaurang-mall",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "./mallar/restaurang-mall", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "./mallar/restaurang-mall",
+        "run",
+        "dev"
+      ],
       "port": 3000
     },
     {
       "name": "byrasajt",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "./byrasajt", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "./byrasajt",
+        "run",
+        "dev"
+      ],
       "port": 3001
     },
     {
       "name": "livrustning",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "./kunder/livrustning", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "./kunder/livrustning",
+        "run",
+        "dev"
+      ],
       "port": 3002
     },
     {
       "name": "din-frisor",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "./kunder/din-frisor", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "./kunder/din-frisor",
+        "run",
+        "dev"
+      ],
       "port": 3004
+    },
+    {
+      "name": "snajp-widget",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3005"
+      ],
+      "port": 3005
+    },
+    {
+      "name": "snajp-api",
+      "runtimeExecutable": "C:/Users/sebbe/Desktop/snipe-leads/snajp-support/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-c",
+        "import os,sys,runpy; os.chdir('C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap/snajp-support'); sys.path.insert(0,'C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap/snajp-support'); runpy.run_path('lokal_support.py', run_name='__main__')"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "snajp-chattprov-api",
+      "runtimeExecutable": "C:/Users/sebbe/Desktop/snipe-leads/snajp-support/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-c",
+        "import os,sys,runpy; os.chdir('C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap/snajp-support'); sys.path.insert(0,'C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap/snajp-support'); runpy.run_path('lokal_chattprov.py', run_name='__main__')"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "snajp-chattprov-api-langsam",
+      "runtimeExecutable": "C:/Users/sebbe/Desktop/snipe-leads/snajp-support/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-c",
+        "import os,sys,runpy; os.environ['CHATTPROV_STEG_S']='58'; os.environ['LLM_TIMEOUT_CHATT_S']='120';os.chdir('C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap/snajp-support'); sys.path.insert(0,'C:/Users/sebbe/Desktop/snipe-leads/.claude/worktrees/widget-kunskap/snajp-support'); runpy.run_path('lokal_chattprov.py', run_name='__main__')"
+      ],
+      "port": 8000
     }
   ]
 }
