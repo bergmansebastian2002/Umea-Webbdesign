@@ -388,7 +388,7 @@ export default function Startsida() {
         </div>
       </section>
 
-      <Avslut live mork />
+      <Avslut />
 
       {/* Sista ordet: varför allt bygger på praktisk träning. */}
       {/* Mörk final mot sidfoten: fotot fyller högra delen och tonar ut i
