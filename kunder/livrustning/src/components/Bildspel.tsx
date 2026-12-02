@@ -1,0 +1,55 @@
+import Image, { type StaticImageData } from "next/image";
+
+import bildBrand from "@/bilder/sakerhetsdag-brandovning.webp";
+import bildForelasning from "@/bilder/sakerhetsdag-forelasning.webp";
+import bildHlr from "@/bilder/sakerhetsdag-hlr-stationer.webp";
+import bildForstaHjalpen from "@/bilder/sakerhetsdag-forsta-hjalpen.webp";
+
+type Bild = { bild: StaticImageData; alt: string; lage?: string };
+
+/** Säkerhetsdagens fyra stationer, i den ordning en dag går till. */
+export const sakerhetsdagBilder: Bild[] = [
+  { bild: bildBrand, alt: "Släckövning med brandsläckare framför en skärm med simulerad brand" },
+  { bild: bildForelasning, alt: "Brandföreläsning för personalen i en ljus samlingslokal" },
+  { bild: bildHlr, alt: "HLR-träning på övningsdockor i stationer på arbetsplatsen" },
+  { bild: bildForstaHjalpen, alt: "Deltagare övar första hjälpen två och två på mattor" },
+];
+
+/**
+ * Fyra bilder som tonar över i varandra i en evig slinga, utan JavaScript.
+ *
+ * Bara opacity och transform animeras, så allt sker i kompositorn: inget
+ * hackar även om sidan har mycket annat för sig. Den första bilden ligger
+ * alltid kvar längst ned; varje ny bild tonas in OVANPÅ den förra, som är
+ * helt täckande under hela övertoningen. Därför blir det aldrig någon
+ * ljusdipp mitt i en övergång. Takten och kurvorna står i globals.css
+ * (.bildspel). Komponenten är byggd för exakt fyra bilder.
+ */
+export default function Bildspel({
+  bilder = sakerhetsdagBilder,
+  sizes,
+  className = "",
+}: {
+  bilder?: Bild[];
+  sizes: string;
+  className?: string;
+}) {
+  return (
+    <div className={`bildspel ${className}`}>
+      {bilder.slice(0, 4).map((b, i) => (
+        <div key={b.bild.src} className="bildspel-bild">
+          <div className="bildspel-zoom">
+            <Image
+              src={b.bild}
+              alt={b.alt}
+              fill
+              placeholder={i === 0 ? "blur" : "empty"}
+              sizes={sizes}
+              className={`object-cover ${b.lage ?? ""}`}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
