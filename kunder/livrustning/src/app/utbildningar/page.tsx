@@ -11,7 +11,7 @@ import bildEvent from "@/bilder/ehlr-event-sal.webp";
 import bildFamilj from "@/bilder/hjartstartare-hemma.webp";
 import bildDigitalt from "@/bilder/ehlr-traning-kontor.webp";
 import bildInstruktor from "@/bilder/instruktorsutbildning.webp";
-import bildKurs from "@/bilder/traning-pa-plats-2-skarp.webp";
+import bildKurs from "@/bilder/hlr-kurs-hjartstartare.webp";
 
 export const metadata = metadataFor({
   titel: "Utbildningar i HLR, första hjälpen och brand",
@@ -26,8 +26,8 @@ const STORLEK = "(min-width: 1280px) 600px, (min-width: 768px) 50vw, 125vw";
 const bilder: Record<string, { bild: StaticImageData; alt: string; lage?: string }> = {
   "kurser-pa-plats": {
     bild: bildKurs,
-    alt: "Instruktör leder en mindre grupp som tränar HLR på övningsdockor",
-    lage: "object-[50%_35%]",
+    alt: "Instruktören visar en deltagare som gör hjärtkompressioner på en övningsdocka, med en hjärtstartare bredvid",
+    lage: "object-[52%_50%]",
   },
   "ehlr-event": {
     bild: bildEvent,
