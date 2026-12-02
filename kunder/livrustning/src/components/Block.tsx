@@ -191,23 +191,17 @@ export function KorthetBand({
   );
 }
 
-/** Avslutande uppmaning, samma på alla sidor: kurvan slutar i kontaktuppgifterna. */
+/** Avslutande uppmaning, samma på alla sidor: rubrik, text och kontaktuppgifterna. */
 export function Avslut({
   rubrik = "Hur många hos er har aktuella kunskaper för att rädda liv?",
   text = "Mejla eller ring och berätta vilken utbildning ni är intresserad av, var ni finns och ungefär hur många ni är.",
-  live = true,
   mork = true,
-  ekg = true,
   galler,
 }: {
   rubrik?: string;
   text?: string;
-  /** Levande puls på kurvan (startsidan). */
-  live?: boolean;
-  /** Mörk monitorbotten med lysande puls (standard). `mork={false}` ger rosa EKG-papper. */
+  /** Mörk monitorbotten (standard). `mork={false}` ger rosa EKG-papper. */
   mork?: boolean;
-  /** EKG-kurvan mellan texten och kontaktraden. */
-  ekg?: boolean;
   /** Visar en Begär offert-knapp som leder till formuläret. */
   galler?: string;
 }) {
@@ -233,9 +227,6 @@ export function Avslut({
             {text}
           </p>
         </div>
-        {ekg && (
-          <Ekg puls live={live} slag={[0.3, 0.75]} hojd={72} className={`mt-10 max-w-4xl ${mork ? "ekg-monitor" : ""}`} />
-        )}
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:gap-10" data-in="">
           {galler && <OffertKnapp galler={galler} className="self-start" />}
           <p className={`text-xl ${mork ? "text-monitor-dampad" : "text-grafit"}`}>
