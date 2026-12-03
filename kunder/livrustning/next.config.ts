@@ -14,6 +14,18 @@ const nextConfig: NextConfig = {
       { source: "/intigritetspolicy", destination: "/integritetspolicy", permanent: true },
       { source: "/kopia-pa-integritetspolicy", destination: "/kontakt", permanent: true },
       { source: "/kurser", destination: "/utbildningar", permanent: true },
+      // Svenskan har inget språkled i adressen: /sv/kontakt ska vara /kontakt.
+      { source: "/sv", destination: "/", permanent: true },
+      { source: "/sv/:resten*", destination: "/:resten*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    // Sidorna ligger under app/[sprak]. Svenska adresser saknar språkled (/kontakt)
+    // och visas från /sv/kontakt; engelska har /en först och går rakt igenom.
+    // Riktiga filer (robots.txt, sitemap.xml, ikoner, _next) prövas före de här reglerna.
+    return [
+      { source: "/", destination: "/sv" },
+      { source: "/:forsta((?!(?:en|sv|_next)(?:/|$))[^/]+)/:resten*", destination: "/sv/:forsta/:resten*" },
     ];
   },
 };

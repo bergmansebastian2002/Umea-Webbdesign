@@ -19,18 +19,19 @@ const SNAJPS_LASARE = "snajp-pilot-kb";
  *
  * Regeln för läsaren står FÖRST och med eget namn: en robot följer den grupp
  * som nämner den, och bara om ingen gör det gäller stjärnan.
+ *
+ * Läsaren hålls borta från den engelska sajten (/en): där står samma sak en
+ * gång till på engelska, och chattens kunskapsbas ska bara ha den svenska.
  */
 export default function robots(): MetadataRoute.Robots {
+  const lasaren = { userAgent: SNAJPS_LASARE, allow: "/", disallow: "/en" };
   if (!indexera) {
     return {
-      rules: [
-        { userAgent: SNAJPS_LASARE, allow: "/" },
-        { userAgent: "*", disallow: "/" },
-      ],
+      rules: [lasaren, { userAgent: "*", disallow: "/" }],
     };
   }
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: [lasaren, { userAgent: "*", allow: "/" }],
     sitemap: `${foretag.url}/sitemap.xml`,
   };
 }
