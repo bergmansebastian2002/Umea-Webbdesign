@@ -6,7 +6,7 @@ import { jsonLd, kursSchema, metadataFor } from "@/lib/seo";
 import { utbildning } from "@/lib/site";
 
 import bildTraning1 from "@/bilder/traning-pa-plats-1-skarp.webp";
-import bildTraning2 from "@/bilder/traning-pa-plats-2-skarp.webp";
+import bildInstruktor from "@/bilder/hlr-kurs-instruktor.webp";
 
 const u = utbildning("kurser-pa-plats");
 
@@ -81,12 +81,13 @@ export default function KurserPaPlats() {
             </div>
             <div className="foto relative mt-14 aspect-[3/4]" data-in="bild" style={{ ["--i" as string]: 2 }}>
               <Image
-                src={bildTraning2}
-                alt="Instruktör leder en grupp som tränar HLR på halvkroppsdockor"
+                src={bildInstruktor}
+                alt="Instruktör med handskar visar hjärtkompressioner på en övningsdocka medan deltagarna tittar på"
                 fill
                 placeholder="blur"
-                sizes="(min-width: 1024px) 310px, 67vw"
-                className="object-cover object-[58%_50%]"
+                // Liggande bild i stående ruta: den visas ~1,9 x rutans höjd bred.
+                sizes="(min-width: 1024px) 600px, 110vw"
+                className="object-cover object-[75%_50%]"
               />
             </div>
           </div>

@@ -54,6 +54,9 @@ const RENA = {
   // Levererad av Sebbe 2026-12-02: instruktör och deltagare kring en HLR-docka
   // med hjärtstartare. Raden Traditionella kurser på plats på Utbildningar.
   "hlr-kurs-hjartstartare.webp": "hlr-kurs-hjartstartare",
+  // Levererad av Sebbe 2026-12-03: instruktör med handskar visar kompressioner
+  // på en övningsdocka. Högra bilden på sidan Kurser på plats.
+  "hlr-kurs-instruktor.webp": "hlr-kurs-instruktor",
   "johnny-sundin.png": "johnny-sundin",
   // Kundens två kursfoton (640 px breda), uppskalade 4x med Real-ESRGAN och
   // efterbehandlade (ljus, färg, kontrast) 2026-11-20. Originalen ligger kvar
