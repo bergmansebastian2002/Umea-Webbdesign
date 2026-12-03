@@ -5,7 +5,6 @@ import { Avslut, KorthetBand, OffertKnapp, Sidrubrik } from "@/components/Block"
 import { jsonLd, kursSchema, metadataFor } from "@/lib/seo";
 import { utbildning } from "@/lib/site";
 
-import bildTraning1 from "@/bilder/traning-pa-plats-1-skarp.webp";
 import bildInstruktor from "@/bilder/hlr-kurs-instruktor.webp";
 
 const u = utbildning("kurser-pa-plats");
@@ -67,27 +66,17 @@ export default function KurserPaPlats() {
             </div>
           </div>
 
-          {/* Två bilder från kurser på plats, förskjutna mot varandra. */}
-          <div className="grid grid-cols-2 items-start gap-4 lg:col-span-5">
-            <div className="foto relative aspect-[640/860]" data-in="bild">
-              <Image
-                src={bildTraning1}
-                alt="Kursdeltagare tränar hjärt-lungräddning på övningsdockor under en kurs på plats"
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 235px, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="foto relative mt-14 aspect-[3/4]" data-in="bild" style={{ ["--i" as string]: 2 }}>
+          {/* Liggande ruta: hela gruppen syns, så bilden blir större utan att zoomas in. */}
+          <div className="lg:col-span-5 lg:self-center">
+            <div className="foto relative aspect-[3/2]" data-in="bild">
               <Image
                 src={bildInstruktor}
                 alt="Instruktör med handskar visar hjärtkompressioner på en övningsdocka medan deltagarna tittar på"
                 fill
                 placeholder="blur"
-                // Liggande bild i stående ruta: den visas ~1,9 x rutans höjd bred.
-                sizes="(min-width: 1024px) 600px, 110vw"
-                className="object-cover object-[75%_50%]"
+                // Bilden är bredare än rutan: den visas ~1,25 x rutans bredd.
+                sizes="(min-width: 1024px) 620px, 125vw"
+                className="object-cover object-right"
               />
             </div>
           </div>
