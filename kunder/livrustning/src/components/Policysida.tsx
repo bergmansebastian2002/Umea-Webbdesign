@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** Gemensam layout för policysidor: mörk ingång som övriga sidor, sedan en lugn läsyta med lagom radlängd. */
-export default function Policysida({ rubrik, ingress, children }: { rubrik: string; ingress?: string; children: ReactNode }) {
+export default function Policysida({ rubrik, ingress, children }: { rubrik: ReactNode; ingress?: ReactNode; children: ReactNode }) {
   return (
     <article>
       <header className="monitor-hero border-b border-white/8">

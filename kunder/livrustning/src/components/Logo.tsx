@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+
+import { Lank as Link, useT } from "@/components/Sprak";
 
 import loggaLjus from "@/bilder/logga-ntba-ljus-botten.webp";
 import loggaMork from "@/bilder/logga-ntba-mork-botten.webp";
@@ -14,8 +17,13 @@ export default function Logo({
   className?: string;
   prioritet?: boolean;
 }) {
+  const t = useT();
   return (
-    <Link href="/" className={`inline-block shrink-0 ${className}`} aria-label="Nice To Be Alive, till startsidan">
+    <Link
+      href="/"
+      className={`inline-block shrink-0 ${className}`}
+      aria-label={t("Nice To Be Alive, till startsidan", "Nice To Be Alive, go to the home page")}
+    >
       <Image
         src={botten === "ljus" ? loggaLjus : loggaMork}
         alt="Nice To Be Alive"
