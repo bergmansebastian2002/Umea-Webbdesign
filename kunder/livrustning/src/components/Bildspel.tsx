@@ -1,18 +1,45 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+
+import { Bild as Image } from "@/components/Sprak";
+import type { Tv } from "@/lib/sprak";
 
 import bildBrand from "@/bilder/sakerhetsdag-brandovning.webp";
 import bildForelasning from "@/bilder/sakerhetsdag-forelasning.webp";
 import bildHlr from "@/bilder/sakerhetsdag-hlr-stationer.webp";
 import bildForstaHjalpen from "@/bilder/sakerhetsdag-forsta-hjalpen.webp";
 
-type Bild = { bild: StaticImageData; alt: string; lage?: string };
+type Bild = { bild: StaticImageData; alt: Tv; lage?: string };
 
 /** Säkerhetsdagens fyra stationer, i den ordning en dag går till. */
 export const sakerhetsdagBilder: Bild[] = [
-  { bild: bildBrand, alt: "Släckövning med brandsläckare framför en skärm med simulerad brand" },
-  { bild: bildForelasning, alt: "Brandföreläsning för personalen i en ljus samlingslokal" },
-  { bild: bildHlr, alt: "HLR-träning på övningsdockor i stationer på arbetsplatsen" },
-  { bild: bildForstaHjalpen, alt: "Deltagare övar första hjälpen två och två på mattor" },
+  {
+    bild: bildBrand,
+    alt: {
+      sv: "Släckövning med brandsläckare framför en skärm med simulerad brand",
+      en: "Fire extinguisher drill in front of a screen showing a simulated fire",
+    },
+  },
+  {
+    bild: bildForelasning,
+    alt: {
+      sv: "Brandföreläsning för personalen i en ljus samlingslokal",
+      en: "Fire safety lecture for the staff in a bright meeting room",
+    },
+  },
+  {
+    bild: bildHlr,
+    alt: {
+      sv: "HLR-träning på övningsdockor i stationer på arbetsplatsen",
+      en: "CPR practice on manikins at stations in the workplace",
+    },
+  },
+  {
+    bild: bildForstaHjalpen,
+    alt: {
+      sv: "Deltagare övar första hjälpen två och två på mattor",
+      en: "Participants practicing first aid in pairs on mats",
+    },
+  },
 ];
 
 /**

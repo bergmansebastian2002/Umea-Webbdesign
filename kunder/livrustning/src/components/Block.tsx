@@ -1,41 +1,69 @@
-import Link from "next/link";
+"use client";
+
 import type { ReactNode } from "react";
 
 import Ekg from "@/components/Ekg";
 import { Pil, Telefon } from "@/components/Ikoner";
-import { amnen, foretag, mejl, offert } from "@/lib/site";
+import { Lank, T, useSprak, useT } from "@/components/Sprak";
+import { amnen, foretag, mejl, offert, type Offertamne } from "@/lib/site";
+import type { Tv } from "@/lib/sprak";
+
+/** Telefonnumret: svensk form på svenska, internationell form (+46) på engelska. */
+export function Telefonnummer() {
+  return <T sv={foretag.telefon} en={foretag.telefonInt} />;
+}
+
+/** Länk som öppnar ett mejl med rätt ämnesrad och en kort mall, på besökarens språk. */
+export function Mejllank({
+  amne = amnen.allmant,
+  medMall = true,
+  className,
+  children,
+}: {
+  amne?: Tv;
+  medMall?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { sprak } = useSprak();
+  return (
+    <a href={mejl(amne[sprak], sprak, medMall)} className={className}>
+      {children}
+    </a>
+  );
+}
 
 /** Magenta Kontakta oss-knapp som öppnar mejlet med rätt ämnesrad. */
 export function KontaktKnapp({
   amne = amnen.allmant,
-  children = "Kontakta oss",
+  children = <T sv="Kontakta oss" en="Contact us" />,
   className = "",
 }: {
-  amne?: string;
+  amne?: Tv;
   children?: ReactNode;
   className?: string;
 }) {
   return (
-    <a href={mejl(amne)} className={`knapp knapp-primar ${className}`}>
+    <Mejllank amne={amne} className={`knapp knapp-primar ${className}`}>
       {children}
-    </a>
+    </Mejllank>
   );
 }
 
 /** Begär offert: leder till offertformuläret, förifyllt med vad det gäller. */
 export function OffertKnapp({
   galler,
-  children = "Begär offert",
+  children = <T sv="Begär offert" en="Request a quote" />,
   className = "",
 }: {
-  galler?: string;
+  galler?: Offertamne;
   children?: ReactNode;
   className?: string;
 }) {
   return (
-    <Link href={offert(galler)} className={`knapp knapp-primar ${className}`}>
+    <Lank href={offert(galler)} className={`knapp knapp-primar ${className}`}>
       {children}
-    </Link>
+    </Lank>
   );
 }
 
@@ -50,12 +78,12 @@ export function RingEllerMejla({ className = "", mork = false }: { className?: s
     : "textlank";
   return (
     <p className={`${mork ? "text-monitor-dampad" : "text-grafit"} ${className}`}>
-      Eller ring oss direkt:{" "}
+      <T sv="Eller ring oss direkt:" en="Or call us directly:" />{" "}
       <a href={foretag.telefonHref} className={`${lank} siffror whitespace-nowrap`}>
-        {foretag.telefon}
+        <Telefonnummer />
       </a>
       <br />
-      Mejla:{" "}
+      <T sv="Mejla:" en="Email:" />{" "}
       <a href={`mailto:${foretag.epost}`} className={lank}>
         {foretag.epost}
       </a>
@@ -69,12 +97,12 @@ export function RingEllerMejla({ className = "", mork = false }: { className?: s
  */
 export function KurvaTillKnapp({
   amne,
-  knapptext = "Kontakta oss",
+  knapptext,
   slag = [0.34, 0.78],
   direkt = false,
 }: {
-  amne?: string;
-  knapptext?: string;
+  amne?: Tv;
+  knapptext?: ReactNode;
   slag?: number[];
   direkt?: boolean;
 }) {
@@ -97,24 +125,25 @@ export function Sidrubrik({
 }: {
   rubrik: ReactNode;
   ingress: ReactNode;
-  sokvag?: { namn: string; href: string }[];
+  sokvag?: { namn: Tv; href: string }[];
   children?: ReactNode;
 }) {
+  const t = useT();
   return (
     <section className="monitor-hero border-b border-white/8">
       <div className="mx-auto max-w-7xl px-5 pt-12 pb-14 lg:px-8 lg:pt-20 lg:pb-20">
         {sokvag && (
-          <nav aria-label="Du är här" className="mb-8 text-sm text-grafit">
+          <nav aria-label={t("Du är här", "You are here")} className="mb-8 text-sm text-grafit">
             <ol className="flex flex-wrap items-center gap-2">
               {sokvag.map((s, i) => (
                 <li key={s.href} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden="true">/</span>}
                   {i < sokvag.length - 1 ? (
-                    <Link href={s.href} className="hover:text-magenta-mork hover:underline">
-                      {s.namn}
-                    </Link>
+                    <Lank href={s.href} className="hover:text-magenta-mork hover:underline">
+                      {t(s.namn)}
+                    </Lank>
                   ) : (
-                    <span aria-current="page">{s.namn}</span>
+                    <span aria-current="page">{t(s.namn)}</span>
                   )}
                 </li>
               ))}
@@ -145,22 +174,23 @@ export function Korthet({
   staplad = false,
   className = "",
 }: {
-  passar: string;
-  upplagg: string;
-  fordel: string;
+  passar: Tv;
+  upplagg: Tv;
+  fordel: Tv;
   /** Etiketten ovanför texten i stället för bredvid (smala spalter). */
   staplad?: boolean;
   className?: string;
 }) {
+  const t = useT();
   const rader = [
-    ["Passar för", passar],
-    ["Upplägg", upplagg],
-    ["Fördel", fordel],
+    [t("Passar för", "Ideal for"), t(passar)],
+    [t("Upplägg", "Format"), t(upplagg)],
+    [t("Fördel", "Benefit"), t(fordel)],
   ];
   return (
     <dl className={`divide-y divide-black/10 border-y border-black/10 ${className}`}>
-      {rader.map(([etikett, text]) => (
-        <div key={etikett} className={`grid grid-cols-1 gap-x-6 gap-y-1 py-4 ${staplad ? "" : "sm:grid-cols-[7.5rem_1fr]"}`}>
+      {rader.map(([etikett, text], i) => (
+        <div key={i} className={`grid grid-cols-1 gap-x-6 gap-y-1 py-4 ${staplad ? "" : "sm:grid-cols-[7.5rem_1fr]"}`}>
           <dt className="font-semibold">{etikett}</dt>
           <dd className="text-grafit">{text}</dd>
         </div>
@@ -174,8 +204,8 @@ export function KorthetBand({
   rubrik,
   korthet,
 }: {
-  rubrik: string;
-  korthet: { passar: string; upplagg: string; fordel: string };
+  rubrik: ReactNode;
+  korthet: { passar: Tv; upplagg: Tv; fordel: Tv };
 }) {
   return (
     <section className="border-b border-black/10 bg-white">
@@ -193,17 +223,27 @@ export function KorthetBand({
 
 /** Avslutande uppmaning, samma på alla sidor: rubrik, text och kontaktuppgifterna. */
 export function Avslut({
-  rubrik = "Hur många hos er har aktuella kunskaper för att rädda liv?",
-  text = "Mejla eller ring och berätta vilken utbildning ni är intresserad av, var ni finns och ungefär hur många ni är.",
+  rubrik = (
+    <T
+      sv="Hur många hos er har aktuella kunskaper för att rädda liv?"
+      en="How many of your people have up-to-date skills to save a life?"
+    />
+  ),
+  text = (
+    <T
+      sv="Mejla eller ring och berätta vilken utbildning ni är intresserad av, var ni finns och ungefär hur många ni är."
+      en="Email or call us and tell us which course you are interested in, where you are located and roughly how many of you there are."
+    />
+  ),
   mork = true,
   galler,
 }: {
-  rubrik?: string;
-  text?: string;
+  rubrik?: ReactNode;
+  text?: ReactNode;
   /** Mörk monitorbotten (standard). `mork={false}` ger rosa EKG-papper. */
   mork?: boolean;
   /** Visar en Begär offert-knapp som leder till formuläret. */
-  galler?: string;
+  galler?: Offertamne;
 }) {
   return (
     <section
@@ -230,17 +270,17 @@ export function Avslut({
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:gap-10" data-in="">
           {galler && <OffertKnapp galler={galler} className="self-start" />}
           <p className={`text-xl ${mork ? "text-monitor-dampad" : "text-grafit"}`}>
-            Mejla{" "}
+            <T sv="Mejla" en="Email" />{" "}
             <a href={`mailto:${foretag.epost}`} className={mork ? LANK_MORK : "textlank"}>
               {foretag.epost}
             </a>{" "}
-            eller ring{" "}
+            <T sv="eller ring" en="or call" />{" "}
             <a
               href={foretag.telefonHref}
               className={`${mork ? LANK_MORK : "textlank"} siffror inline-flex items-center gap-1.5 whitespace-nowrap`}
             >
               <Telefon className="size-5" />
-              {foretag.telefon}
+              <Telefonnummer />
             </a>
           </p>
         </div>
@@ -252,9 +292,9 @@ export function Avslut({
 /** Pil-länk i löptext eller under ett block. */
 export function PilLank({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`textlank inline-flex items-center gap-2 no-underline ${className}`}>
+    <Lank href={href} className={`textlank inline-flex items-center gap-2 no-underline ${className}`}>
       <span className="underline decoration-magenta/35 underline-offset-[0.2em] hover:decoration-current">{children}</span>
       <Pil className="size-5 shrink-0" />
-    </Link>
+    </Lank>
   );
 }
