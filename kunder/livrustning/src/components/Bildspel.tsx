@@ -3,10 +3,10 @@ import type { StaticImageData } from "next/image";
 import { Bild as Image } from "@/components/Sprak";
 import type { Tv } from "@/lib/sprak";
 
-import bildBrand from "@/bilder/sakerhetsdag-brandovning.webp";
-import bildForelasning from "@/bilder/sakerhetsdag-forelasning.webp";
-import bildHlr from "@/bilder/sakerhetsdag-hlr-stationer.webp";
-import bildForstaHjalpen from "@/bilder/sakerhetsdag-forsta-hjalpen.webp";
+import bildBrand from "@/bilder/sakerhetsdag-brandovning-utan-logga.webp";
+import bildForelasning from "@/bilder/sakerhetsdag-forelasning-utan-logga.webp";
+import bildHlr from "@/bilder/sakerhetsdag-hlr-stationer-utan-logga.webp";
+import bildForstaHjalpen from "@/bilder/sakerhetsdag-forsta-hjalpen-utan-logga.webp";
 
 type Bild = { bild: StaticImageData; alt: Tv; lage?: string };
 

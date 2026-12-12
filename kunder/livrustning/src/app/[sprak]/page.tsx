@@ -11,8 +11,8 @@ import type { Offertamne } from "@/lib/site";
 import type { Tv } from "@/lib/sprak";
 
 import bildEventStor from "@/bilder/ehlr-event-sal-stor.webp";
-import bildKontor from "@/bilder/ehlr-traning-kontor.webp";
-import bildTraning from "@/bilder/praktisk-traning-stor.webp";
+import bildKontor from "@/bilder/ehlr-traning-kontor-utan-logga.webp";
+import bildTraning from "@/bilder/praktisk-traning-utan-logga.webp";
 
 export const generateMetadata = metadataGen({
   titel: {
