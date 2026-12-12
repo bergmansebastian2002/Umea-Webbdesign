@@ -10,8 +10,8 @@ import type { Tv } from "@/lib/sprak";
 
 import bildEvent from "@/bilder/ehlr-event-sal.webp";
 import bildFamilj from "@/bilder/hjartstartare-hemma.webp";
-import bildDigitalt from "@/bilder/ehlr-traning-kontor.webp";
-import bildInstruktor from "@/bilder/instruktorsutbildning.webp";
+import bildDigitalt from "@/bilder/ehlr-traning-kontor-utan-logga.webp";
+import bildInstruktor from "@/bilder/instruktorsutbildning-utan-logga.webp";
 import bildKurs from "@/bilder/hlr-kurs-hjartstartare.webp";
 
 export const generateMetadata = metadataGen({

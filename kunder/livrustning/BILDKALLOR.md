@@ -14,6 +14,7 @@ Kursfotona kommer från Livrustning AB:s egna kanaler och hämtades 2026-09-18 p
 | johnny-sundin, peter-jonsson | Porträtten ur kundens underlag (PDF 2026-11-19), 291 px breda: visas små |
 | kunder/* (elva kundloggor) | Nio från nicetobealive.se (kundens egen sajt), Svenska kyrkan och Folkbildningsrådet som SVG från deras egna webbplatser, 2026-11-20. Egna färger; den vita bakgrunden görs genomskinlig i `scripts/bilder.mjs`. Folkbildningsrådets vita SVG får deras vinröda #980048 |
 | reco-5-ar-i-rad | Reco-märket "Rekommenderat 5 år i rad" från gamla livrustning.se, frilagt längs cirkeln |
+| *-utan-logga | Samma bilder som raderna ovan, men med loggor och tryck på personernas kläder borttagna 2026-12-12 på Sebbes begäran. Görs av `scripts/ta-bort-loggor.py`; originalen ligger kvar i `bilder/` |
 
 Graderingen (samma på alla foton, se `scripts/bilder.mjs`): färgsticket neutraliseras per bild (gråvärld, högst ±12 %), sedan mättnad 0,72, lyfta skuggor, matt svärta i bläckfärg och 14 % magenta i mjukt ljus. Byt alltid filnamn när ett motiv byts, skriv aldrig över samma sökväg på en publicerad sajt (bilder cachas per URL).
 
