@@ -33,16 +33,17 @@ const FOTON = {
 // Bilder som kunden levererat färdiga (2026-11-19): produktbilder, miljöbilder
 // och porträtt. De graderas inte, eftersom hjärtstartarens och skyltarnas
 // färger ska vara korrekta. Bara skalning och webp.
+// "-utan-logga": tryck på kläderna borttaget 2026-12-12, se scripts/ta-bort-loggor.py.
 const RENA = {
   "sakerhetsdag-kollage.jpg": "sakerhetsdag-kollage",
   // Kollaget delat i fyra bilder för bildspelet (2026-12-02), skärmarnas text
   // omgjord, uppskalade 2x med fint korn: se scripts/sakerhetsdag-bildspel.py.
-  "sakerhetsdag-brandovning.jpg": "sakerhetsdag-brandovning",
-  "sakerhetsdag-forelasning.jpg": "sakerhetsdag-forelasning",
-  "sakerhetsdag-hlr-stationer.jpg": "sakerhetsdag-hlr-stationer",
-  "sakerhetsdag-forsta-hjalpen.jpg": "sakerhetsdag-forsta-hjalpen",
+  "sakerhetsdag-brandovning-utan-logga.jpg": "sakerhetsdag-brandovning-utan-logga",
+  "sakerhetsdag-forelasning-utan-logga.jpg": "sakerhetsdag-forelasning-utan-logga",
+  "sakerhetsdag-hlr-stationer-utan-logga.jpg": "sakerhetsdag-hlr-stationer-utan-logga",
+  "sakerhetsdag-forsta-hjalpen-utan-logga.jpg": "sakerhetsdag-forsta-hjalpen-utan-logga",
   "ehlr-event-sal.jpg": "ehlr-event-sal",
-  "instruktorsutbildning.jpg": "instruktorsutbildning",
+  "instruktorsutbildning-utan-logga.jpg": "instruktorsutbildning-utan-logga",
   "hjartstartare-i-hand.jpg": "hjartstartare-i-hand",
   "hjartstartare-hemma.jpg": "hjartstartare-hemma",
   "hjartstartare-spanien.jpg": "hjartstartare-spanien",
@@ -50,7 +51,7 @@ const RENA = {
   // Levererad av Sebbe 2026-11-24 (AI-bild, grönt utomhusskåp på husfasad).
   "hjartstartarpaket-utomhus.webp": "hjartstartarpaket-utomhus",
   // Levererad av Sebbe 2026-11-25 (AI-bild: tre deltagare och instruktör övar HLR med hjärtstartare).
-  "ehlr-traning-kontor.webp": "ehlr-traning-kontor",
+  "ehlr-traning-kontor-utan-logga.webp": "ehlr-traning-kontor-utan-logga",
   // Levererad av Sebbe 2026-12-02: instruktör och deltagare kring en HLR-docka
   // med hjärtstartare. Raden Traditionella kurser på plats på Utbildningar.
   "hlr-kurs-hjartstartare.webp": "hlr-kurs-hjartstartare",
@@ -114,30 +115,30 @@ async function tona(namn, utnamn) {
 // med Lanczos och skärps lätt (som STORA nedan), så att webbläsaren slipper
 // förstora det själv. Nytt filnamn 2026-11-25 (cache per URL).
 async function praktiskTraning() {
-  const utsnitt = await sharp(`${IN}/praktisk-traning-med-text.webp`)
+  const utsnitt = await sharp(`${IN}/praktisk-traning-med-text-utan-logga.webp`)
     .extract({ left: 880, top: 0, width: 1078, height: 803 })
     .toBuffer();
   const { width, height } = await sharp(utsnitt)
     .resize({ width: 2200, kernel: "lanczos3" })
     .sharpen({ sigma: 0.7, m1: 0.6, m2: 1.4 })
     .webp({ quality: 90 })
-    .toFile(`${OUT}/praktisk-traning-stor.webp`);
-  console.log(`stor  praktisk-traning-stor.webp  ${width}x${height}`);
+    .toFile(`${OUT}/praktisk-traning-utan-logga.webp`);
+  console.log(`stor  praktisk-traning-utan-logga.webp  ${width}x${height}`);
 }
 
 // Toppbilden på Så går det till visas stående (4:5). Utsnittet görs här ur den
 // AI-uppskalade originalbilden, så att webbläsaren får en fil i rätt form och
 // rätt storlek i stället för att förstora en liggande bild.
 async function instruktorPortratt() {
-  const meta = await sharp(`${IN}/instruktorsutbildning-ai.jpg`).metadata();
+  const meta = await sharp(`${IN}/instruktorsutbildning-ai-utan-logga.jpg`).metadata();
   const bredd = Math.round(meta.height * 0.8);
-  const { width, height } = await sharp(`${IN}/instruktorsutbildning-ai.jpg`)
+  const { width, height } = await sharp(`${IN}/instruktorsutbildning-ai-utan-logga.jpg`)
     .extract({ left: Math.round((meta.width - bredd) * 0.36), top: 0, width: bredd, height: meta.height })
     .resize({ width: 1200, kernel: "lanczos3" })
     .sharpen({ sigma: 0.6, m1: 0.5, m2: 1.2 })
     .webp({ quality: 90 })
-    .toFile(`${OUT}/instruktorsutbildning-staende.webp`);
-  console.log(`ren   instruktorsutbildning-staende.webp  ${width}x${height}`);
+    .toFile(`${OUT}/instruktorsutbildning-staende-utan-logga.webp`);
+  console.log(`ren   instruktorsutbildning-staende-utan-logga.webp  ${width}x${height}`);
 }
 
 async function ren(fil, utnamn) {

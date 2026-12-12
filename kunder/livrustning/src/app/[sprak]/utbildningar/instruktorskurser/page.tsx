@@ -4,7 +4,7 @@ import { jsonLd, kursSchema, metadataGen, sprakFran, type SidParams } from "@/li
 import { amnen } from "@/lib/site";
 import type { Tv } from "@/lib/sprak";
 
-import bildInstruktor from "@/bilder/instruktorsutbildning.webp";
+import bildInstruktor from "@/bilder/instruktorsutbildning-utan-logga.webp";
 
 const BESKRIVNING: Tv = {
   sv: "Bli instruktör i HLR och första hjälpen. Instruktörsutbildningar i vuxen-HLR, barn-HLR och första hjälpen enligt HLR-rådets riktlinjer, som öppna utbildningar i Stockholmsområdet eller hos er.",

@@ -4,7 +4,7 @@ import { Bild as Image, T } from "@/components/Sprak";
 import { metadataGen } from "@/lib/seo";
 import type { Tv } from "@/lib/sprak";
 
-import bildHero from "@/bilder/instruktorsutbildning-staende.webp";
+import bildHero from "@/bilder/instruktorsutbildning-staende-utan-logga.webp";
 
 export const generateMetadata = metadataGen({
   titel: {
