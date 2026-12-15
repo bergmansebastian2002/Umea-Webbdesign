@@ -62,10 +62,16 @@ Utseende, texter och beteende i övrigt ägs av Snajp (deras `docs/WIDGET.md`).
 
 ## Driftsättning
 
-Vercel-projektet `livrustning` (team snajp-support) deployas med CLI från den här mappen och är inte git-kopplat, som byråns kundsajter:
+Vercel-projektet `livrustning` (team snajp-support, `prj_lgoImvM65IuAp6M9u8PF0vHQLDNG`) är sedan 2026-12-15 kopplat till GitHub-repot `bergmansebastian2002/Umea-Webbdesign`, med `main` som produktionsgren och **Root Directory `kunder/livrustning`**. Varje push till `main` bygger och publicerar sajten på livrustning.vercel.app, och varje push till en annan gren ger en förhandsdeploy. Före 2026-12-15 deployades projektet bara med CLI.
+
+Ändra inte Root Directory (Settings → Build and Deployment). Utan den bygger Vercel repots rotmapp, som inte är någon Next.js-app: bygget går igenom på några hundra millisekunder utan någon sajt, och livrustning.vercel.app pekar ändå om till det. Det hände 2026-12-15 mellan kopplingen och att Root Directory sattes.
+
+En deploy för hand görs med CLI från **repots rotmapp** (inte från den här mappen, eftersom Root Directory läggs till sökvägen):
 
 ```bash
 vercel deploy --prod --yes --scope snajp-support
 ```
+
+En felaktig produktionsdeploy backas med `vercel promote <senaste fungerande deploy-url> --scope snajp-support`.
 
 Förhandsversionen är **inte sökbar**: `robots.txt` stänger ute sökmotorer och alla sidor har `noindex`. Ett undantag: Snajps läsare (`snajp-pilot-kb`), som läser in sajten till kunskapsbasen bakom chatten, släpps in i `src/app/robots.ts`. Vid lansering, när kunden godkänt innehållet och domänen livrustning.se pekats om från Wix, sätt miljövariabeln `INDEXERA=ja` i Vercel-projektet och deploya igen.
