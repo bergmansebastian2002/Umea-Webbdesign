@@ -22,6 +22,7 @@ Ignored Build Step, så att merges som inte rör Livrustning inte bygger om sajt
 | Sessionslogg | PR #80 (`076844d`) | PR #81 (`22440dc`) | - |
 | README om Vercels git-koppling och Root Directory, rättad logg | PR #87 (`119b715`) | PR #88 | Git-bygge av `0169686`: `livrustning-hap3rf0t2`, därefter automatiskt av `119b715`: `livrustning-ptnsjh3ql` |
 | Ignored Build Step i Vercel, dokumenterad i README | PR #91 (`e3fa825`) | PR #92 | Git-bygge `livrustning-hugje5llj`, sedan CLI från repots rot `livrustning-cjtzen7zv` |
+| Sebbes Gaffla-logg (`2026-12-15-session-log-2.md`) | PR #95 (cherry-pick av `fead859`) | PR #86 (Sebbes egen) | Ingen: bara en logg. Livrustnings bygge stoppades av Ignored Build Step |
 
 ### Files Created
 - `kunder/livrustning/bilder/hjartstartarpaket-spanien.webp`, `hjartstartarpaket-hemma-familj.webp` - Sebbes original.
@@ -48,12 +49,14 @@ Ignored Build Step, så att merges som inte rör Livrustning inte bygger om sajt
 - **Överföring till `development` med cherry-pick:** dagens commits gjordes mot `main`. `kunder/livrustning` var identisk i båda grenarna före dem, så de plockades rakt ovanpå `development` (PR #81) i stället för att slå ihop grenarna.
 - **Root Directory `kunder/livrustning` och ramverk Next.js i Vercel (via API):** git-kopplingen behölls i stället för att tas bort, eftersom den nu deployar automatiskt vid varje merge till `main` och ger förhandsdeployer för andra grenar.
 - **Ignored Build Step `git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- .` (via API):** körs i Root Directory och jämför mot förra deployen av samma gren, så att flera commits i en push räknas. Kan föregående commit inte läsas (grund kloning) avslutas kommandot med fel och sajten byggs ändå, det säkra hållet. Provat lokalt mot #89 (bara logg: hoppa över), #87 och #77 (bygg).
+- **Bara logg-commiten från PR #86 till `main`:** samma princip som `release/gaffla`, så att osläppta ändringar i `development` inte följer med.
 - **Sista deployen med CLI från repots rotmapp:** för att pröva README:ns instruktion med Root Directory satt. Den fungerade (Next.js 16.3.5, 50 sidor).
 - **Deploy med Vercel CLI från den här miljön:** en Vercel-token sparades som nätverkshemlighet för `api.vercel.com` i Sebbes Default-miljö. Deployen körs med `VERCEL_ORG_ID=team_qCBzm5hLMbtfbFzoTzWpA30J`, `VERCEL_PROJECT_ID=prj_lgoImvM65IuAp6M9u8PF0vHQLDNG` och `vercel deploy --prod --yes --token proxyinjected` (proxyn byter in den riktiga tokenen; CLI:t godtar inget bindestreck i värdet).
 
 ## Context & Discussion
 - Efter PR #77 syntes inget på sajten, eftersom projektet då bara deployades med CLI. Kl. 12:53 svensk tid kopplades Vercel-projektet till GitHub-repot med `main` som produktionsgren, men utan Root Directory. Därefter gav varje merge till `main` (#78, #79, #80, #82 och Gaffla-mergen #85) en produktionsdeploy av repots rotmapp: klar på under en sekund, utan någon Next.js-app, och livrustning.vercel.app pekade om till den.
 - Upptäckt när README:n skulle rättas. Åtgärd: Root Directory och ramverk sattes via API:t, `livrustning-4drnkn3f4` promotades tillbaka, och ett nytt git-bygge av `main` (`0169686`) gick igenom med Next.js 16.3.5 och 50 sidor. Det bygget, `livrustning-hap3rf0t2`, är nu produktion. Projektet står inte i rollback-läge, så automatisk domänkoppling är på.
+- Sist mergades Sebbes PR #86 (Gaffla-loggen) till `development`. Till `main` fördes bara logg-commiten över (#95), eftersom grenen bygger på `development` med osläppta ändringar (t.ex. Ruccola). Ingen deploy gjordes: ingen sajt ändrades. Tokenen når bara projektet `livrustning`, så Gaffla och byråsajten kunde inte deployas eller kontrolleras härifrån.
 - Sidorna kunde inte öppnas härifrån (nätverket släpper bara fram `api.vercel.com`, inte `livrustning.vercel.app`). Deployerna kontrollerades via API:t: status, byggloggar och vilken deploy livrustning.vercel.app pekar på.
 
 ## Open Threads
@@ -69,8 +72,8 @@ Ignored Build Step, så att merges som inte rör Livrustning inte bygger om sajt
 
 ## Current State After This Session
 livrustning.vercel.app visar `livrustning-cjtzen7zv` (CLI från repots rot, `main` `e3fa825`).
-Varje merge till `main` som rör `kunder/livrustning` deployas automatiskt; övriga hoppas över. `kunder/livrustning` och `session-logs` är identiska i `main`
-och `development`, och inga PR:er är öppna.
+Varje merge till `main` som rör `kunder/livrustning` deployas automatiskt; övriga hoppas över. `kunder/livrustning` och `session-logs` (med båda dagens loggar) är
+identiska i `main` och `development`, och inga PR:er är öppna.
 `src/bilder/` innehåller bara bilder som någon sida använder.
 
 <!-- session-state
@@ -91,7 +94,7 @@ files_modified:
   - kunder/livrustning/BILDKALLOR.md
   - kunder/livrustning/README.md
 files_deleted: 52
-decisions_made: 9
+decisions_made: 10
 open_threads: 1
 handoffs_pending: []
 priority_changes: false
