@@ -1,10 +1,9 @@
 // Bildpipeline för Livrustning: original i bilder/ -> färdiga webp i src/bilder/.
 //
-// Alla kursfoton kommer från Livrustnings egen Facebooksida och är tagna med
-// olika mobiler under flera år, i allt från lysrör till dagsljus. För att de ska
-// se ut som en serie neutraliseras först varje bilds färgstick, sedan får alla
-// samma gradering: lägre mättnad, matt svärta i bläckfärg och loggans magenta i
-// högdagrarna. Kör: npm run bilder
+// Kursfotot från Livrustnings egen Facebooksida (i dag bara kurs-kontor; övriga
+// oanvända kursfoton togs bort 2026-12-15) är taget med mobil i lysrörsljus. Dess
+// färgstick neutraliseras och det får seriens gradering: lägre mättnad, matt
+// svärta i bläckfärg och loggans magenta i högdagrarna. Kör: npm run bilder
 import sharp from "sharp";
 import { mkdir, readFile } from "node:fs/promises";
 
@@ -15,19 +14,7 @@ const INK = { r: 23, g: 21, b: 26 };
 
 // källfil -> utfil. Byt ALLTID utnamn när ett motiv byts (cache per URL).
 const FOTON = {
-  "grupp-dockor": "grupp-dockor",
   "kurs-kontor": "kurs-kontor",
-  "hjartstartare-par": "hjartstartare-par",
-  "brand-slackare": "brand-slackare",
-  "hjartstartare-grupp": "hjartstartare-grupp",
-  "skola-hjartstartare": "skola-hjartstartare",
-  "hlr-par": "hlr-par",
-  "hlr-ovning": "hlr-ovning",
-  "hlr-hjartstartare-kontor": "hlr-hjartstartare-kontor",
-  "grupp-genomgang": "grupp-genomgang",
-  "instruktor-klass": "instruktor-klass",
-  "instruktor-portratt": "instruktor-portratt",
-  "instruktor-skap": "instruktor-skap",
 };
 
 // Bilder som kunden levererat färdiga (2026-11-19): produktbilder, miljöbilder
@@ -35,8 +22,7 @@ const FOTON = {
 // färger ska vara korrekta. Bara skalning och webp.
 // "-utan-logga": tryck på kläderna borttaget 2026-12-12, se scripts/ta-bort-loggor.py.
 const RENA = {
-  "sakerhetsdag-kollage.jpg": "sakerhetsdag-kollage",
-  // Kollaget delat i fyra bilder för bildspelet (2026-12-02), skärmarnas text
+  // Kollaget (bilder/sakerhetsdag-kollage.jpg) delat i fyra bilder för bildspelet (2026-12-02), skärmarnas text
   // omgjord, uppskalade 2x med fint korn: se scripts/sakerhetsdag-bildspel.py.
   "sakerhetsdag-brandovning-utan-logga.jpg": "sakerhetsdag-brandovning-utan-logga",
   "sakerhetsdag-forelasning-utan-logga.jpg": "sakerhetsdag-forelasning-utan-logga",
@@ -63,17 +49,7 @@ const RENA = {
   // på en övningsdocka. Högra bilden på sidan Kurser på plats.
   "hlr-kurs-instruktor.webp": "hlr-kurs-instruktor",
   "johnny-sundin.png": "johnny-sundin",
-  // Kundens två kursfoton (640 px breda), uppskalade 4x med Real-ESRGAN och
-  // efterbehandlade (ljus, färg, kontrast) 2026-11-20. Originalen ligger kvar
-  // som traning-pa-plats-1/2.jpg.
-  "traning-pa-plats-1-skarp.jpg": "traning-pa-plats-1-skarp",
-  "traning-pa-plats-2-skarp.jpg": "traning-pa-plats-2-skarp",
   "peter-jonsson.png": "peter-jonsson",
-};
-
-// Enstaka bilder som behöver mer ljus för att hänga med resten av serien.
-const LJUS = {
-  "instruktor-klass": 1.16, // motljus från gardinerna gör rummet mörkt
 };
 
 async function tona(namn, utnamn) {
@@ -94,7 +70,7 @@ async function tona(namn, utnamn) {
   const neutral = await sharp(storlek)
     .linear(faktor, [0, 0, 0])
     .normalise({ lower: 1, upper: 99 })
-    .modulate({ saturation: 0.72, brightness: LJUS[namn] ?? 1.02 })
+    .modulate({ saturation: 0.72, brightness: 1.02 })
     .linear(0.9, 14)
     .toBuffer();
 
@@ -160,8 +136,6 @@ async function ren(fil, utnamn) {
 // Egna filnamn, så att originalen på övriga sidor inte påverkas.
 const STORA = {
   "ehlr-event-sal.jpg": "ehlr-event-sal-stor",
-  // AI-uppskalad 4x med Real-ESRGAN från instruktorsutbildning.jpg (2026-11-22).
-  "instruktorsutbildning-ai.jpg": "instruktorsutbildning-skarp",
 };
 
 async function stor(fil, utnamn) {
@@ -275,25 +249,6 @@ async function loggor() {
   console.log(`logga + ikoner klara (${info.width}x${info.height})`);
 }
 
-// Reco-märket: bara själva cirkeln, frilagd längs sin egen (exakt runda) kant.
-async function reco() {
-  const S = 840;
-  const mask = Buffer.from(
-    `<svg width="${S}" height="${S}"><circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 14}" fill="#fff"/></svg>`,
-  );
-  const frilagd = await sharp(`${IN}/reco-5-ar.jpg`)
-    .extract({ left: 180, top: 80, width: S, height: S })
-    .ensureAlpha()
-    .composite([{ input: mask, blend: "dest-in" }])
-    .png()
-    .toBuffer();
-  await sharp(frilagd)
-    .resize(720)
-    .webp({ quality: 90, alphaQuality: 100 })
-    .toFile(`${OUT}/reco-5-ar-i-rad.webp`);
-  console.log("reco-märke klart");
-}
-
 await mkdir(OUT, { recursive: true });
 for (const [namn, utnamn] of Object.entries(FOTON)) await tona(namn, utnamn);
 for (const [fil, utnamn] of Object.entries(RENA)) await ren(fil, utnamn);
@@ -303,4 +258,3 @@ await instruktorPortratt();
 await mkdir(`${OUT}/kunder`, { recursive: true });
 for (const fil of KUNDLOGGOR) await kundlogga(fil);
 await loggor();
-await reco();
