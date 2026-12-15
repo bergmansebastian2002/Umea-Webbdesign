@@ -62,11 +62,11 @@ Utseende, texter och beteende i övrigt ägs av Snajp (deras `docs/WIDGET.md`).
 
 ## Driftsättning
 
-Vercel-projektet `livrustning` (team snajp-support, `prj_lgoImvM65IuAp6M9u8PF0vHQLDNG`) är sedan 2026-12-15 kopplat till GitHub-repot `bergmansebastian2002/Umea-Webbdesign`, med `main` som produktionsgren. Varje push till `main` startar en produktionsdeploy och varje push till en annan gren en förhandsdeploy. Fram till dess deployades projektet bara med CLI.
+Vercel-projektet `livrustning` (team snajp-support, `prj_lgoImvM65IuAp6M9u8PF0vHQLDNG`) är sedan 2026-12-15 kopplat till GitHub-repot `bergmansebastian2002/Umea-Webbdesign`, med `main` som produktionsgren och **Root Directory `kunder/livrustning`**. Varje push till `main` bygger och publicerar sajten på livrustning.vercel.app, och varje push till en annan gren ger en förhandsdeploy. Före 2026-12-15 deployades projektet bara med CLI.
 
-**Root Directory måste vara `kunder/livrustning`** (Vercel: Settings → Build and Deployment → Root Directory). Den var inte satt när kopplingen gjordes. Då bygger Vercel repots rotmapp, som inte är någon Next.js-app: bygget går igenom på några hundra millisekunder men innehåller ingen sajt, och livrustning.vercel.app pekar ändå om till det. Kontrollera inställningen innan något mergas till `main`.
+Ändra inte Root Directory (Settings → Build and Deployment). Utan den bygger Vercel repots rotmapp, som inte är någon Next.js-app: bygget går igenom på några hundra millisekunder utan någon sajt, och livrustning.vercel.app pekar ändå om till det. Det hände 2026-12-15 mellan kopplingen och att Root Directory sattes.
 
-Tills Root Directory är satt, eller om en deploy behöver göras för hand, deploya med CLI från den här mappen:
+En deploy för hand görs med CLI från **repots rotmapp** (inte från den här mappen, eftersom Root Directory läggs till sökvägen):
 
 ```bash
 vercel deploy --prod --yes --scope snajp-support
