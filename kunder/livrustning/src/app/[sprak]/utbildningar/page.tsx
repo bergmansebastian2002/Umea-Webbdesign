@@ -9,7 +9,7 @@ import { utbildningar } from "@/lib/site";
 import type { Tv } from "@/lib/sprak";
 
 import bildEvent from "@/bilder/ehlr-event-sal.webp";
-import bildFamilj from "@/bilder/hjartstartare-hemma.webp";
+import bildFamilj from "@/bilder/hjartstartarpaket-hemma-familj.webp";
 import bildDigitalt from "@/bilder/ehlr-traning-kontor-utan-logga.webp";
 import bildInstruktor from "@/bilder/instruktorsutbildning-utan-logga.webp";
 import bildKurs from "@/bilder/hlr-kurs-hjartstartare.webp";
@@ -56,10 +56,10 @@ const bilder: Record<string, { bild: StaticImageData; alt: Tv; lage?: string }> 
   "ehlr-familj": {
     bild: bildFamilj,
     alt: {
-      sv: "Hjärtstartare på en bänk i hallen i ett hem",
-      en: "Defibrillator on a bench in the hallway of a home",
+      sv: "Familj vid middagsbordet med en hjärtstartare på skänken bredvid",
+      en: "A family at the dinner table with a defibrillator on the sideboard next to them",
     },
-    lage: "object-[50%_62%]",
+    lage: "object-[50%_50%]",
   },
   instruktorskurser: {
     bild: bildInstruktor,
