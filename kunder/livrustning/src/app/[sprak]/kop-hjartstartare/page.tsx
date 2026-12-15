@@ -29,8 +29,8 @@ const jamforelse = [
 
 // Var i fotot paketkortets 4:3-utsnitt hamnar, så att hjärtstartaren syns.
 const UTSNITT: Record<string, string> = {
-  spanien: "object-[80%_60%]",
-  hemma: "object-[55%_62%]",
+  spanien: "object-[50%_50%]",
+  hemma: "object-[50%_50%]",
   utomhus: "object-[50%_35%]",
 };
 

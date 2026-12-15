@@ -1,9 +1,9 @@
 import type { StaticImageData } from "next/image";
 
 import bildHand from "@/bilder/hjartstartare-i-hand.webp";
-import bildHemma from "@/bilder/hjartstartare-hemma.webp";
+import bildHemma from "@/bilder/hjartstartarpaket-hemma-familj.webp";
 import bildKontor from "@/bilder/hjartstartarpaket-kontor.webp";
-import bildSpanien from "@/bilder/hjartstartare-spanien.webp";
+import bildSpanien from "@/bilder/hjartstartarpaket-spanien.webp";
 import bildUtomhus from "@/bilder/hjartstartarpaket-utomhus.webp";
 import type { Tv } from "@/lib/sprak";
 
@@ -172,9 +172,10 @@ export const paket: Paket[] = [
       {
         src: bildHemma,
         alt: {
-          sv: "Hjärtstartare på en bänk i hallen i ett svenskt hem",
-          en: "Defibrillator on a bench in the hallway of a Swedish home",
+          sv: "Familj vid middagsbordet med en hjärtstartare på skänken bredvid",
+          en: "A family at the dinner table with a defibrillator on the sideboard next to them",
         },
+        fokus: "90% 50%",
       },
       {
         src: bildHand,
@@ -223,6 +224,7 @@ export const paket: Paket[] = [
           sv: "Hjärtstartare på en bänk i hallen i ett hus i Spanien",
           en: "Defibrillator on a bench in the hallway of a house in Spain",
         },
+        fokus: "88% 50%",
       },
     ],
   },
