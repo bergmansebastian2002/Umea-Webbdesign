@@ -19,7 +19,7 @@ Root Directory sattes till `kunder/livrustning` och README:n rättades.
 | Nya bilder på eHLR-Familj och Utbildningar | PR #78 (`23ab211`) | PR #81 (`a27dbe5`) | `livrustning-4drnkn3f4` |
 | Alla oanvända bilder borttagna | PR #79 (`8c07ee5`) | PR #81 (`a40380c`, `71a7a06`) | Ingen deploy behövs (ingen synlig ändring) |
 | Sessionslogg | PR #80 (`076844d`) | PR #81 (`22440dc`) | - |
-| README om Vercels git-koppling och Root Directory, rättad logg | Mergad med denna logguppdatering | Samma | Git-bygge av `main` `0169686`: `livrustning-hap3rf0t2` |
+| README om Vercels git-koppling och Root Directory, rättad logg | PR #87 (`119b715`) | PR #88 | Git-bygge av `0169686`: `livrustning-hap3rf0t2`, därefter automatiskt av `119b715`: `livrustning-ptnsjh3ql` |
 
 ### Files Created
 - `kunder/livrustning/bilder/hjartstartarpaket-spanien.webp`, `hjartstartarpaket-hemma-familj.webp` - Sebbes original.
@@ -64,8 +64,8 @@ Root Directory sattes till `kunder/livrustning` och README:n rättades.
 - None this session.
 
 ## Current State After This Session
-livrustning.vercel.app visar ett git-bygge av `main` med de nya bilderna, och varje merge till
-`main` deployas nu automatiskt. `kunder/livrustning` och `session-logs` är identiska i `main`
+livrustning.vercel.app visar ett git-bygge av `main` med de nya bilderna (`livrustning-ptnsjh3ql`,
+från PR #87), och varje merge till `main` deployas nu automatiskt. `kunder/livrustning` och `session-logs` är identiska i `main`
 och `development`, och inga PR:er är öppna.
 `src/bilder/` innehåller bara bilder som någon sida använder.
 
