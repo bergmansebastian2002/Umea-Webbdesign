@@ -66,6 +66,8 @@ Vercel-projektet `livrustning` (team snajp-support, `prj_lgoImvM65IuAp6M9u8PF0vH
 
 Ändra inte Root Directory (Settings → Build and Deployment). Utan den bygger Vercel repots rotmapp, som inte är någon Next.js-app: bygget går igenom på några hundra millisekunder utan någon sajt, och livrustning.vercel.app pekar ändå om till det. Det hände 2026-12-15 mellan kopplingen och att Root Directory sattes.
 
+**Ignored Build Step** (satt 2026-12-15, samma ställe i Vercel): `git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- .`. Kommandot körs i `kunder/livrustning` och hoppar över bygget när inget i mappen har ändrats sedan förra deployen av samma gren (till exempel merges som bara rör Gaffla eller `session-logs`). Kan föregående commit inte läsas avslutas kommandot med fel, och då byggs sajten ändå.
+
 En deploy för hand görs med CLI från **repots rotmapp** (inte från den här mappen, eftersom Root Directory läggs till sökvägen):
 
 ```bash
