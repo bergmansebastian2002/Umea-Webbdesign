@@ -45,12 +45,10 @@ const RENA = {
   "ehlr-event-sal.jpg": "ehlr-event-sal",
   "instruktorsutbildning-utan-logga.jpg": "instruktorsutbildning-utan-logga",
   "hjartstartare-i-hand.jpg": "hjartstartare-i-hand",
-  "hjartstartare-hemma.jpg": "hjartstartare-hemma",
-  "hjartstartare-spanien.jpg": "hjartstartare-spanien",
   // Levererade av Sebbe 2026-12-15 (AI-bilder): nya förstabilder på
   // paketsidorna Spanien (hjärtstartare på hallbänk) och Hemma (familj vid
   // middagsbordet, hjärtstartaren på skänken). Sedan samma dag även på
-  // eHLR-Familj och Utbildningar; hjartstartare-hemma/-spanien används inte längre.
+  // eHLR-Familj och Utbildningar; de gamla hallbilderna är borttagna.
   "hjartstartarpaket-spanien.webp": "hjartstartarpaket-spanien",
   "hjartstartarpaket-hemma-familj.webp": "hjartstartarpaket-hemma-familj",
   "hjartstartarpaket-kontor.jpg": "hjartstartarpaket-kontor",
