@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kobolt: #2238c6;
+  --color-kobolt-djup: #18289a;
+  --color-blak: #121638;
+  --color-gul: #ffc83d;
+  --color-gul-ljus: #ffe7a6;
+  --color-dimma: #eef0fb;
+  --color-gra: #555b78;
+  --color-linje: #d9ddef;
+  --color-basilika: #1f7a4d;
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-ut: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: #fff;
+  color: var(--color-blak);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gul);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Rubriker: tät, tung och smalnad med Bricolages breddaxel. */
+.rubrik {
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.siffror {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kvittot på startsidan: urstansade halvcirklar längs kanterna. */
+.biljett {
+  --hack: 11px;
+  mask:
+    radial-gradient(circle at 0 50%, #0000 var(--hack), #000 calc(var(--hack) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 var(--hack), #000 calc(var(--hack) + 0.5px)) right / 51% 100% no-repeat;
+}
+
+.perforering {
+  background-image: radial-gradient(circle, rgb(18 22 56 / 0.35) 1.2px, transparent 1.6px);
+  background-size: 9px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 4px;
+}
+
+/* Ett enda orkestrerat ögonblick: kvittot skrivs ut när sidan laddas. */
+@keyframes utskrift {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-2.5deg);
+  }
+}
+
+.biljett-in {
+  animation: utskrift 700ms var(--ease-ut) 250ms both;
+}
