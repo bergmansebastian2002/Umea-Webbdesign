@@ -47,6 +47,11 @@ const RENA = {
   "hjartstartare-i-hand.jpg": "hjartstartare-i-hand",
   "hjartstartare-hemma.jpg": "hjartstartare-hemma",
   "hjartstartare-spanien.jpg": "hjartstartare-spanien",
+  // Levererade av Sebbe 2026-12-15 (AI-bilder): nya förstabilder på
+  // paketsidorna Spanien (hjärtstartare på hallbänk) och Hemma (familj vid
+  // middagsbordet, hjärtstartaren på skänken). De gamla används kvar på eHLR-Familj.
+  "hjartstartarpaket-spanien.webp": "hjartstartarpaket-spanien",
+  "hjartstartarpaket-hemma-familj.webp": "hjartstartarpaket-hemma-familj",
   "hjartstartarpaket-kontor.jpg": "hjartstartarpaket-kontor",
   // Levererad av Sebbe 2026-11-24 (AI-bild, grönt utomhusskåp på husfasad).
   "hjartstartarpaket-utomhus.webp": "hjartstartarpaket-utomhus",
