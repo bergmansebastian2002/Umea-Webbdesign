@@ -49,7 +49,8 @@ const RENA = {
   "hjartstartare-spanien.jpg": "hjartstartare-spanien",
   // Levererade av Sebbe 2026-12-15 (AI-bilder): nya förstabilder på
   // paketsidorna Spanien (hjärtstartare på hallbänk) och Hemma (familj vid
-  // middagsbordet, hjärtstartaren på skänken). De gamla används kvar på eHLR-Familj.
+  // middagsbordet, hjärtstartaren på skänken). Sedan samma dag även på
+  // eHLR-Familj och Utbildningar; hjartstartare-hemma/-spanien används inte längre.
   "hjartstartarpaket-spanien.webp": "hjartstartarpaket-spanien",
   "hjartstartarpaket-hemma-familj.webp": "hjartstartarpaket-hemma-familj",
   "hjartstartarpaket-kontor.jpg": "hjartstartarpaket-kontor",
