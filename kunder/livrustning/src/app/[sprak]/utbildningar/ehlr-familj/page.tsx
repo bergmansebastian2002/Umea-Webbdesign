@@ -6,8 +6,8 @@ import { jsonLd, kursSchema, metadataGen, sprakFran, type SidParams } from "@/li
 import { amnen, utbildning } from "@/lib/site";
 import type { Tv } from "@/lib/sprak";
 
-import bildHemma from "@/bilder/hjartstartare-hemma.webp";
-import bildSpanien from "@/bilder/hjartstartare-spanien.webp";
+import bildHemma from "@/bilder/hjartstartarpaket-hemma-familj.webp";
+import bildSpanien from "@/bilder/hjartstartarpaket-spanien.webp";
 
 const u = utbildning("ehlr-familj");
 
@@ -72,13 +72,13 @@ export default async function EhlrFamilj({ params }: SidParams) {
               <Image
                 src={bildHemma}
                 alt={{
-                  sv: "Hjärtstartare på en bänk i hallen i ett svenskt hem",
-                  en: "Defibrillator on a bench in the hallway of a Swedish home",
+                  sv: "Familj vid middagsbordet med en hjärtstartare på skänken bredvid",
+                  en: "A family at the dinner table with a defibrillator on the sideboard next to them",
                 }}
                 fill
                 placeholder="blur"
                 sizes="(min-width: 1024px) 430px, 75vw"
-                className="object-cover object-[58%_50%]"
+                className="object-cover object-[76%_50%]"
               />
             </div>
             <div className="foto relative col-span-2 mt-16 aspect-[3/4]" data-in="bild" style={{ ["--i" as string]: 2 }}>
@@ -91,7 +91,7 @@ export default async function EhlrFamilj({ params }: SidParams) {
                 fill
                 placeholder="blur"
                 sizes="(min-width: 1024px) 300px, 54vw"
-                className="object-cover object-[78%_50%]"
+                className="object-cover object-[100%_50%]"
               />
             </div>
           </div>
